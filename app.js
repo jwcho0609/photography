@@ -296,8 +296,10 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key === 'g' && state.album) location.hash = state.view === 'sheet' ? `#/${state.album.slug}/${state.index + 1}` : '#/sheet';
   else if (e.key === 'Escape') {
+    // Esc steps back out: linger → photo → its album's contact sheet → landing page.
     if (lingering()) stopLinger();
-    else if (state.view !== 'photo' && state.album) location.hash = `#/${state.album.slug}/${state.index + 1}`;
+    else if (state.view === 'photo' && state.album) location.hash = `#/${state.album.slug}`;
+    else if (state.view !== 'home') location.hash = '#/';
   }
 });
 addEventListener('keyup', (e) => { if (e.key === ' ') stopLinger(); });

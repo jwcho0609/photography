@@ -61,7 +61,7 @@ name instead. Add an `album.json` in the album folder to set that and more:
 | ← → | previous / next |
 | hold Space | linger: everything but the photo and caption fades |
 | G | contact sheet of the album |
-| Esc | back to the photo |
+| Esc | step back: photo → album contact sheet → landing page |
 
 On a phone: swipe to move, press and hold to linger.
 
