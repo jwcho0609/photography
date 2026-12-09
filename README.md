@@ -60,10 +60,11 @@ name instead. Add an `album.json` in the album folder to set that and more:
 | --- | --- |
 | ← → | previous / next |
 | hold Space | linger: everything but the photo and caption fades |
+| Z, or scroll | zoom into the photo (move the mouse to look around; click or Esc to zoom out) |
 | G | contact sheet of the album |
 | Esc | step back: photo → album contact sheet → landing page |
 
-On a phone: swipe to move, press and hold to linger.
+On a phone: swipe to move, press and hold to linger, pinch to zoom.
 
 ## Publishing
 

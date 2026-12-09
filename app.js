@@ -95,6 +95,7 @@ async function fade(swap, wholePage) {
 function show(view) {
   state.view = view;
   stopLinger();
+  resetZoom();
   for (const [k, el] of Object.entries(els.views)) el.hidden = k !== view;
   document.body.classList.toggle('home', view === 'home');
   view === 'home' ? startReel() : stopReel();
@@ -128,6 +129,7 @@ async function setPhoto(i, instant = false) {
     await ready;
   }
 
+  resetZoom();
   els.img.src = p.src;
   els.af.classList.remove('on');
   els.img.alt = p.title || p.caption || `${album.title}, photo ${i + 1}`;
@@ -278,8 +280,9 @@ function showSheet(album) {
 }
 
 // ---------- input ----------
-$('.hit.prev').addEventListener('click', (e) => { if (!swallow(e)) go(-1); });
-$('.hit.next').addEventListener('click', (e) => { if (!swallow(e)) go(1); });
+// A click while zoomed just zooms back out.
+$('.hit.prev').addEventListener('click', (e) => { if (!swallow(e)) zoomed() ? resetZoom() : go(-1); });
+$('.hit.next').addEventListener('click', (e) => { if (!swallow(e)) zoomed() ? resetZoom() : go(1); });
 $('.nav-prev').addEventListener('click', () => go(-1));
 $('.nav-next').addEventListener('click', () => go(1));
 $('.linger-hint').addEventListener('click', () => (lingering() ? stopLinger() : startLinger()));
@@ -295,17 +298,91 @@ els.frame.addEventListener('pointerleave', () => els.af.classList.remove('on'));
 els.frame.addEventListener('pointerdown', () => els.af.classList.add('lock'));
 addEventListener('pointerup', () => els.af.classList.remove('lock'));
 
+// ---------- zoom ----------
+// Scroll wheel / trackpad pinch, Z, or two-finger pinch. Beyond about 2x the
+// web-sized copy (2000px long edge) starts to look soft.
+const ZOOM_MAX = 3, ZOOM_KEY = 2.2;
+const zoom = { s: 1, ox: 50, oy: 50, pts: new Map(), startDist: 0, startS: 1, pinched: false, moved: false };
+const zoomed = () => zoom.s > 1;
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+function applyZoom() {
+  els.img.style.transformOrigin = `${zoom.ox}% ${zoom.oy}%`;
+  els.img.style.transform = zoomed() ? `scale(${zoom.s})` : '';
+  els.frame.classList.toggle('zoomed', zoomed());
+}
+function aimAt(x, y) {
+  const r = els.frame.getBoundingClientRect();
+  zoom.ox = clamp(((x - r.left) / r.width) * 100, 0, 100);
+  zoom.oy = clamp(((y - r.top) / r.height) * 100, 0, 100);
+}
+function setZoom(s) {
+  zoom.s = clamp(s, 1, ZOOM_MAX);
+  if (zoom.s < 1.03) zoom.s = 1;
+  if (zoomed()) stopLinger();
+  applyZoom();
+}
+function resetZoom() { zoom.s = 1; zoom.pts.clear(); applyZoom(); }
+
+els.frame.addEventListener('wheel', (e) => {
+  if (state.view !== 'photo') return;
+  e.preventDefault();
+  aimAt(e.clientX, e.clientY);
+  setZoom(zoom.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)));
+}, { passive: false });
+
+let lastPointer = null;
+els.frame.addEventListener('pointermove', (e) => {
+  lastPointer = [e.clientX, e.clientY];
+  if (e.pointerType === 'mouse') { if (zoomed()) { aimAt(e.clientX, e.clientY); applyZoom(); } return; }
+  if (!zoom.pts.has(e.pointerId)) return;
+  const prev = zoom.pts.get(e.pointerId);
+  zoom.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (Math.hypot(e.clientX - prev.x0, e.clientY - prev.y0) > 8) zoom.moved = true;
+  zoom.pts.get(e.pointerId).x0 = prev.x0; zoom.pts.get(e.pointerId).y0 = prev.y0;
+  const pts = [...zoom.pts.values()];
+  if (pts.length === 2) {
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    aimAt((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+    setZoom(zoom.startS * (d / zoom.startDist));
+  } else if (pts.length === 1 && zoomed()) {
+    aimAt(e.clientX, e.clientY);
+    applyZoom();
+  }
+});
+els.frame.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') return;
+  if (!zoom.pts.size) { zoom.pinched = false; zoom.moved = false; }
+  zoom.pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+  if (zoom.pts.size === 2) {
+    const [a, b] = [...zoom.pts.values()];
+    zoom.startDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    zoom.startS = zoom.s;
+    zoom.pinched = true;
+    clearTimeout(holdTimer);
+    els.frame.classList.add('pinching');
+  }
+});
+const endPointer = (e) => {
+  zoom.pts.delete(e.pointerId);
+  if (!zoom.pts.size) els.frame.classList.remove('pinching');
+};
+els.frame.addEventListener('pointerup', endPointer);
+els.frame.addEventListener('pointercancel', endPointer);
+
 // Touch: press and hold to linger, swipe to move.
 let holdTimer = null, held = false, startX = 0;
 els.frame.addEventListener('pointerdown', (e) => {
   held = false;
   startX = e.clientX;
-  if (e.pointerType === 'mouse') return;
-  holdTimer = setTimeout(() => { held = true; startLinger(); }, 350);
+  if (e.pointerType === 'mouse' || zoomed()) return;
+  holdTimer = setTimeout(() => { if (!zoom.pinched) { held = true; startLinger(); } }, 350);
 });
 els.frame.addEventListener('pointerup', (e) => {
   clearTimeout(holdTimer);
   if (held) { stopLinger(); return; }
+  // A pinch, or a drag while zoomed, is not a tap or a swipe.
+  if (e.pointerType !== 'mouse' && (zoom.pinched || (zoomed() && zoom.moved))) { held = true; return; }
+  if (zoomed()) return;
   const dx = e.clientX - startX;
   if (e.pointerType !== 'mouse' && Math.abs(dx) > 50) { held = true; go(dx < 0 ? 1 : -1); }
 });
@@ -323,13 +400,23 @@ addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === ' ' && state.view === 'photo') {
     e.preventDefault();
-    if (!e.repeat) startLinger();
+    if (!e.repeat && !zoomed()) startLinger();
   } else if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
+  else if ((e.key === 'z' || e.key === 'Z') && state.view === 'photo') {
+    if (zoomed()) resetZoom();
+    else {
+      const r = els.frame.getBoundingClientRect();
+      const [x, y] = lastPointer || [r.left + r.width / 2, r.top + r.height / 2];
+      aimAt(x, y);
+      setZoom(ZOOM_KEY);
+    }
+  }
   else if (e.key === 'g' && state.album) location.hash = state.view === 'sheet' ? `#/${state.album.slug}/${state.index + 1}` : '#/sheet';
   else if (e.key === 'Escape') {
     // Esc steps back out: linger → photo → its album's contact sheet → landing page.
     if (lingering()) stopLinger();
+    else if (zoomed()) resetZoom();
     else if (state.view === 'photo' && state.album) location.hash = `#/${state.album.slug}`;
     else if (state.view !== 'home') location.hash = '#/';
   }
