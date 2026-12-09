@@ -130,6 +130,7 @@ async function setPhoto(i, instant = false) {
   }
 
   resetZoom();
+  delete els.img.dataset.zoomed;
   els.img.src = p.src;
   els.af.classList.remove('on');
   els.img.alt = p.title || p.caption || `${album.title}, photo ${i + 1}`;
@@ -299,8 +300,8 @@ els.frame.addEventListener('pointerdown', () => els.af.classList.add('lock'));
 addEventListener('pointerup', () => els.af.classList.remove('lock'));
 
 // ---------- zoom ----------
-// Scroll wheel / trackpad pinch, Z, or two-finger pinch. Beyond about 2x the
-// web-sized copy (2000px long edge) starts to look soft.
+// Scroll wheel / trackpad pinch, Z, or two-finger pinch. Zooming loads the
+// 3600px copy so detail stays sharp up to 3x.
 const ZOOM_MAX = 3, ZOOM_KEY = 2.2;
 const zoom = { s: 1, ox: 50, oy: 50, pts: new Map(), startDist: 0, startS: 1, pinched: false, moved: false };
 const zoomed = () => zoom.s > 1;
@@ -318,8 +319,19 @@ function aimAt(x, y) {
 function setZoom(s) {
   zoom.s = clamp(s, 1, ZOOM_MAX);
   if (zoom.s < 1.03) zoom.s = 1;
-  if (zoomed()) stopLinger();
+  if (zoomed()) { stopLinger(); loadZoomCopy(); }
   applyZoom();
+}
+// Swap in the sharper copy the first time someone zooms into a photo.
+function loadZoomCopy() {
+  const p = state.album?.photos[state.index];
+  if (!p?.zoom || els.img.dataset.zoomed === p.zoom) return;
+  els.img.dataset.zoomed = p.zoom;
+  const big = new Image();
+  big.src = p.zoom;
+  big.decode().then(() => {
+    if (state.album?.photos[state.index] === p) els.img.src = p.zoom;
+  }).catch(() => {});
 }
 function resetZoom() { zoom.s = 1; zoom.pts.clear(); applyZoom(); }
 

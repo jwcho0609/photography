@@ -22,7 +22,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const SRC = path.join(ROOT, 'photos');
 const OUT = path.join(ROOT, 'img');
 const DATA = path.join(ROOT, 'data', 'photos.json');
-const SIZES = { full: 2000, thumb: 480 };
+const SIZES = { full: 2000, thumb: 480, zoom: 3600 };
+const QUALITY = { full: 84, thumb: 76, zoom: 80 };
 const IMG_EXT = /\.(jpe?g|png|webp|tiff?)$/i;
 
 const slugify = (s) => s.toLowerCase().replace(/^\d+[-_ ]*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -94,28 +95,31 @@ async function main() {
       const base = slugify(path.parse(f).name) || 'photo';
       const outDir = path.join(OUT, slug);
       await fs.mkdir(outDir, { recursive: true });
-      const fullName = `${base}-full.jpg`;
-      const thumbName = `${base}-thumb.jpg`;
-      const fullPath = path.join(outDir, fullName);
-      const thumbPath = path.join(outDir, thumbName);
-      keep.add(fullPath).add(thumbPath);
+      // full: what the viewer shows. thumb: contact sheet. zoom: a larger copy
+      // that the site only downloads when someone zooms in.
+      const outs = Object.fromEntries(Object.entries(SIZES).map(([kind, size]) => {
+        const name = `${base}-${kind}.jpg`;
+        return [kind, { name, path: path.join(outDir, name), size }];
+      }));
+      for (const o of Object.values(outs)) keep.add(o.path);
 
-      // Only re-encode when the export is newer than the web copy.
+      // Only re-encode a copy when it's missing or the export is newer.
       const srcStat = await fs.stat(src);
-      const fresh = (await exists(fullPath)) && (await fs.stat(fullPath)).mtimeMs >= srcStat.mtimeMs;
       const img = sharp(src).rotate();
-      if (!fresh) {
-        await img.clone().resize({ width: SIZES.full, height: SIZES.full, fit: 'inside', withoutEnlargement: true })
-          .jpeg({ quality: 84, mozjpeg: true }).toFile(fullPath);
-        await img.clone().resize({ width: SIZES.thumb, height: SIZES.thumb, fit: 'inside', withoutEnlargement: true })
-          .jpeg({ quality: 76, mozjpeg: true }).toFile(thumbPath);
+      for (const [kind, o] of Object.entries(outs)) {
+        const fresh = (await exists(o.path)) && (await fs.stat(o.path)).mtimeMs >= srcStat.mtimeMs;
+        if (fresh) continue;
+        await img.clone().resize({ width: o.size, height: o.size, fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality: QUALITY[kind], mozjpeg: true }).toFile(o.path);
       }
+      const fullPath = outs.full.path;
       const { width, height } = await sharp(fullPath).metadata();
       const meta = await readMeta(src);
       photos.push({
         file: f,
-        src: `img/${slug}/${fullName}`,
-        thumb: `img/${slug}/${thumbName}`,
+        src: `img/${slug}/${outs.full.name}`,
+        thumb: `img/${slug}/${outs.thumb.name}`,
+        zoom: `img/${slug}/${outs.zoom.name}`,
         w: width,
         h: height,
         ...meta,
