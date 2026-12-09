@@ -8,12 +8,14 @@ const els = {
   albums: $('.albums'),
   meta: $('.meta'),
   views: {
-    photo: $('.view-photo'), sheet: $('.view-sheet'), about: $('.view-about'),
+    home: $('.view-home'), photo: $('.view-photo'), sheet: $('.view-sheet'), about: $('.view-about'),
     contact: $('.view-contact'), empty: $('.view-empty'),
   },
   wrap: $('.frame-wrap'), frame: $('.frame'), img: $('.photo'), af: $('.af'),
   shutter: $('.shutter'), caption: $('.caption'),
   ap: $('.ap'), ss: $('.ss'), iso: $('.iso'), fl: $('.fl'), count: $('.count'),
+  homeIndex: $('.home-index'), homePhoto: $('.home-photo'), homeFrame: $('.home-frame'),
+  homeAlbum: $('.home-album'), homeExp: $('.home-exp'), homeEnter: $('.home-enter'),
   sheetTitle: $('.sheet-title'), sheetNote: $('.sheet-note'), sheetGrid: $('.sheet-grid'),
 };
 
@@ -36,6 +38,7 @@ async function load() {
     link.textContent = a.title;
     els.albums.append(link);
   }
+  buildHome();
   route();
 }
 
@@ -43,6 +46,7 @@ async function load() {
 function route() {
   const [, first, second] = location.hash.split('/');
   if (!state.albums.length) return show('empty');
+  if (!first) return show('home');
   if (['about', 'contact'].includes(first)) return show(first);
   if (first === 'sheet') return showSheet(state.album || state.albums[0]);
 
@@ -60,6 +64,8 @@ function show(view) {
   state.view = view;
   stopLinger();
   for (const [k, el] of Object.entries(els.views)) el.hidden = k !== view;
+  document.body.classList.toggle('home', view === 'home');
+  view === 'home' ? startReel() : stopReel();
   for (const a of els.albums.children) a.setAttribute('aria-current', String((view === 'photo' || view === 'sheet') && a.dataset.slug === state.album?.slug));
   for (const a of els.meta.children) a.setAttribute('aria-current', String(a.dataset.view === view));
   if (view === 'photo') fit();
@@ -141,6 +147,71 @@ const go = (d) => { if (state.view === 'photo') setPhoto(state.index + d); };
 function startLinger() { if (state.view === 'photo') document.body.classList.add('lingering'); }
 function stopLinger() { document.body.classList.remove('lingering'); }
 const lingering = () => document.body.classList.contains('lingering');
+
+// ---------- landing ----------
+// A slow reel of photos from every album; hovering an album shows its frames.
+const home = { reel: [], i: 0, timer: null, hold: null };
+
+function buildHome() {
+  els.homeIndex.innerHTML = '';
+  state.albums.forEach((a, n) => {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `#/${a.slug}`;
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = String(n + 1).padStart(2, '0');
+    const t = document.createElement('span'); t.textContent = a.title;
+    const ct = document.createElement('span'); ct.className = 'ct'; ct.textContent = `${a.photos.length} ${a.photos.length === 1 ? 'frame' : 'frames'}`;
+    link.append(no, t, ct);
+    const preview = () => { home.hold = a; showHomePhoto(a, a.photos[0]); mark(link); };
+    link.addEventListener('mouseenter', preview);
+    link.addEventListener('focus', preview);
+    link.addEventListener('mouseleave', () => { home.hold = null; mark(null); });
+    link.addEventListener('blur', () => { home.hold = null; mark(null); });
+    li.append(link);
+    els.homeIndex.append(li);
+  });
+  const mark = (on) => { for (const l of els.homeIndex.querySelectorAll('a')) l.classList.toggle('on', l === on); };
+
+  // Up to 4 photos per album, interleaved, so the reel moves between places.
+  const per = state.albums.map((a) => [...a.photos].sort(() => Math.random() - .5).slice(0, 4).map((p) => [a, p]));
+  home.reel = [];
+  for (let k = 0; k < 4; k++) for (const list of per) if (list[k]) home.reel.push(list[k]);
+  home.i = 0;
+  if (state.albums[0]) els.homeEnter.href = `#/${state.albums[0].slug}/1`;
+}
+
+let homeToken = 0;
+async function showHomePhoto(album, p) {
+  const token = ++homeToken;
+  const img = new Image();
+  img.src = p.src;
+  const ready = img.decode().catch(() => {});
+  if (els.homePhoto.src && !reducedMotion) {
+    els.homePhoto.classList.add('fading');
+    await Promise.all([ready, sleep(350)]);
+  } else await ready;
+  if (token !== homeToken) return;
+  els.homePhoto.src = p.src;
+  els.homePhoto.alt = p.title || p.caption || `${album.title}`;
+  const i = album.photos.indexOf(p);
+  els.homeFrame.href = `#/${album.slug}/${i + 1}`;
+  els.homeAlbum.textContent = album.title;
+  els.homeExp.textContent = [p.aperture, p.shutter, p.iso].filter(Boolean).join(' · ');
+  els.homePhoto.classList.remove('fading');
+}
+
+function startReel() {
+  if (!home.reel.length || home.timer) return;
+  const step = () => {
+    if (home.hold) return;
+    const [a, p] = home.reel[home.i % home.reel.length];
+    home.i++;
+    showHomePhoto(a, p);
+  };
+  step();
+  home.timer = setInterval(step, 4500);
+}
+function stopReel() { clearInterval(home.timer); home.timer = null; }
 
 // ---------- contact sheet ----------
 function showSheet(album) {

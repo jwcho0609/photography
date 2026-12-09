@@ -138,6 +138,30 @@ body.lingering .af { opacity: 0 !important; }
 body.lingering .frame { transform: scale(1.035); }
 body.lingering .caption.has-text { opacity: 1; transform: none; transition-delay: .35s; }
 
+/* ---------- landing ---------- */
+body.home .side { display: none; }
+.view-home {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 72px; align-items: center; padding: 56px 72px; overflow-y: auto;
+}
+.home-name { margin: 0 0 24px; font-size: clamp(56px, 8vw, 112px); font-weight: 500; line-height: .95; letter-spacing: -.03em; }
+.home-line { margin: 0; max-width: 38ch; font-size: 14px; line-height: 1.8; color: var(--dim); }
+.home-index { list-style: none; margin: 44px 0 32px; padding: 0; border-top: 1px solid var(--line); counter-reset: roll; }
+.home-index a {
+  display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.home-index .no { color: var(--accent); font-size: 11px; }
+.home-index .ct { color: var(--dim); font-size: 11px; }
+.home-index a:hover, .home-index a:focus-visible, .home-index a.on { color: var(--accent); }
+.home-enter { color: var(--accent); font-size: 13px; }
+.home-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 0; }
+.home-frame { position: relative; display: block; max-width: 100%; }
+.home-photo { display: block; max-width: 100%; max-height: 66vh; background: #1a1918; transition: opacity .6s var(--ease); }
+.home-photo.fading { opacity: 0; }
+.home-readout { display: flex; gap: 22px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.home-album { color: var(--accent); }
+
 /* ---------- contact sheet ---------- */
 .view-sheet { overflow-y: auto; padding: 40px 48px 64px; }
 .sheet-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 28px; }
@@ -178,6 +202,9 @@ body.lingering .caption.has-text { opacity: 1; transform: none; transition-delay
   .exposure, .counter { gap: 14px; }
   .linger-hint { order: 3; width: 100%; text-align: left; }
   .page { padding: 40px 20px; }
+  .view-home { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 32px 20px 48px; align-items: start; }
+  .home-figure { order: -1; }
+  .home-photo { max-height: 52vh; }
   .view-sheet { padding: 24px 16px; }
 }
 @media (hover: none) {
