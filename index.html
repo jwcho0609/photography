@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe — photographs</title>
+  <meta name="description" content="Portraits, architecture and quiet abstractions, shot on a Ricoh GR IIIx and a Minolta XD-11.">
+  <meta name="theme-color" content="#0c0c0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f2b84b' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+  <aside class="side">
+    <a class="name" href="#/">JOE</a>
+    <nav class="albums" aria-label="Albums"></nav>
+    <nav class="meta" aria-label="Pages">
+      <a href="#/sheet" data-view="sheet">contact sheet</a>
+      <a href="#/about" data-view="about">about</a>
+      <a href="#/contact" data-view="contact">contact</a>
+    </nav>
+  </aside>
+
+  <main class="stage">
+    <!-- Photo view -->
+    <section class="view view-photo" aria-roledescription="carousel" aria-label="Photo viewer">
+      <div class="frame-wrap">
+        <div class="frame">
+          <img class="photo" alt="">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <span class="af" aria-hidden="true"></span>
+          <div class="shutter" aria-hidden="true"><i></i><i></i></div>
+          <p class="caption" aria-live="polite"></p>
+          <button class="hit prev" aria-label="Previous photo"></button>
+          <button class="hit next" aria-label="Next photo"></button>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="exposure" aria-label="Exposure">
+          <span class="ap"></span><span class="ss"></span><span class="iso"></span><span class="fl"></span>
+        </div>
+        <button class="linger-hint" type="button">
+          <span class="desktop-only">hold <kbd>space</kbd> to linger</span>
+          <span class="touch-only">press &amp; hold to linger</span>
+        </button>
+        <div class="counter">
+          <button type="button" class="nav-prev">← prev</button>
+          <span class="count" aria-live="polite"></span>
+          <button type="button" class="nav-next">next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact sheet (thumbnail grid of the current album) -->
+    <section class="view view-sheet" hidden>
+      <header class="sheet-head"><h1 class="sheet-title"></h1><p class="sheet-note"></p></header>
+      <div class="sheet-grid"></div>
+    </section>
+
+    <!-- About: edit freely -->
+    <section class="view view-about page" hidden>
+      <h1>about</h1>
+      <p>I'm Joe. I carry a Ricoh GR IIIx most days and a Minolta XD-11 when I want to slow down even more.</p>
+      <p>I'm drawn to people when they forget the camera is there, and to buildings when the light turns them into shapes. Most of these photos came from standing in one spot longer than felt reasonable.</p>
+      <p class="dim">GR IIIx · 40mm equivalent &nbsp;/&nbsp; XD-11 · 35mm film</p>
+    </section>
+
+    <!-- Contact: put your real address and links in here -->
+    <section class="view view-contact page" hidden>
+      <h1>contact</h1>
+      <p>Want to talk about a photo, a collaboration, or just say hi?</p>
+      <p><a class="big" href="mailto:hello@example.com">hello@example.com</a></p>
+      <p class="dim"><a href="https://instagram.com/">instagram</a></p>
+    </section>
+
+    <section class="view view-empty page" hidden>
+      <h1>no photos yet</h1>
+      <p>Put Lightroom exports in <code>photos/01-album-name/</code> and run <code>npm run photos</code>.</p>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

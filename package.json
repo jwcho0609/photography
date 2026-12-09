@@ -1,0 +1,13 @@
+{
+  "name": "photography-site",
+  "version": "1.0.0",
+  "scripts": {
+    "photos": "node scripts/build-photos.mjs",
+    "preview": "npx --yes serve -l 4321 ."
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "sharp": "^0.35.6"
+  },
+  "type": "module"
+}
