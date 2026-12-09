@@ -44,8 +44,11 @@ function textOf(v) {
 async function readMeta(file) {
   let m = {};
   try {
-    m = (await exifr.parse(file, { tiff: true, exif: true, iptc: true, xmp: true })) || {};
-  } catch { /* scans often have no metadata */ }
+    // Pass a buffer, not a path: exifr's file reader breaks on newer Node versions.
+    m = (await exifr.parse(await fs.readFile(file), { tiff: true, exif: true, iptc: true, xmp: true })) || {};
+  } catch (e) {
+    console.warn(`  could not read metadata from ${path.basename(file)}: ${e.message}`);
+  }
   return {
     aperture: m.FNumber ? `F${Number(m.FNumber).toFixed(1).replace(/\.0$/, '')}` : null,
     shutter: shutter(m.ExposureTime),
