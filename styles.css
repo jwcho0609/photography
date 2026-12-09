@@ -44,7 +44,9 @@ kbd { font: inherit; border: 1px solid currentColor; padding: 1px 6px; margin: 0
 .albums, .meta { display: flex; flex-direction: column; gap: 12px; }
 .albums a, .meta a { color: var(--dim); }
 .albums a[aria-current="true"], .meta a[aria-current="true"] { color: var(--accent); }
-.albums a[aria-current="true"]::before { content: '▸ '; }
+.albums a { position: relative; }
+/* The arrow hangs in the margin so wrapped album names stay aligned. */
+.albums a[aria-current="true"]::before { content: '▸'; position: absolute; left: -1.3em; }
 .albums a .n { opacity: .5; margin-left: 6px; }
 .meta { margin-top: auto; }
 
@@ -164,6 +166,8 @@ body.lingering .caption.has-text { opacity: 1; transform: none; transition-delay
   body { flex-direction: column; }
   .side { width: auto; padding: 16px 20px; gap: 14px; border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: center; overflow-x: auto; white-space: nowrap; }
   .albums, .meta { flex-direction: row; gap: 18px; }
+  .albums a { padding-left: 1.3em; }
+  .albums a[aria-current="true"]::before { left: 0; }
   .meta { margin: 0; padding-left: 18px; border-left: 1px solid var(--line); }
   .meta a[data-view="sheet"] { display: none; }
   .view-photo { padding: 28px 20px 20px; gap: 22px; }

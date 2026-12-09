@@ -31,7 +31,7 @@ async function load() {
   els.albums.innerHTML = '';
   for (const a of state.albums) {
     const link = document.createElement('a');
-    link.href = `#/${a.slug}/1`;
+    link.href = `#/${a.slug}`;
     link.dataset.slug = a.slug;
     link.textContent = a.title;
     els.albums.append(link);
@@ -47,6 +47,8 @@ function route() {
   if (first === 'sheet') return showSheet(state.album || state.albums[0]);
 
   const album = state.albums.find((a) => a.slug === first) || state.albums[0];
+  // An album link without a photo number opens its contact sheet first.
+  if (album.slug === first && !second) return showSheet(album);
   const n = Math.min(Math.max(parseInt(second, 10) || 1, 1), album.photos.length);
   const sameAlbum = state.album === album;
   state.album = album;
@@ -142,7 +144,7 @@ const lingering = () => document.body.classList.contains('lingering');
 
 // ---------- contact sheet ----------
 function showSheet(album) {
-  state.album = album;
+  if (album !== state.album) { state.album = album; state.index = -1; }
   els.sheetTitle.textContent = album.title;
   els.sheetNote.textContent = album.note || `${album.photos.length} frames`;
   els.sheetGrid.innerHTML = '';
