@@ -150,7 +150,7 @@ const lingering = () => document.body.classList.contains('lingering');
 
 // ---------- landing ----------
 // A slow reel of photos from every album; hovering an album shows its frames.
-const home = { reel: [], i: 0, timer: null, hold: null };
+const home = { reel: [], i: 0, timer: null, hold: null, albumTimer: null };
 
 function buildHome() {
   els.homeIndex.innerHTML = '';
@@ -162,11 +162,22 @@ function buildHome() {
     const t = document.createElement('span'); t.textContent = a.title;
     const ct = document.createElement('span'); ct.className = 'ct'; ct.textContent = `${a.photos.length} ${a.photos.length === 1 ? 'frame' : 'frames'}`;
     link.append(no, t, ct);
-    const preview = () => { home.hold = a; showHomePhoto(a, a.photos[0]); mark(link); };
+    // Hovering an album cycles through that album's own frames.
+    const preview = () => {
+      if (home.hold === a) return;
+      home.hold = a;
+      mark(link);
+      let k = 0;
+      const step = () => { showHomePhoto(a, a.photos[k % a.photos.length]); k++; };
+      clearInterval(home.albumTimer);
+      step();
+      if (a.photos.length > 1) home.albumTimer = setInterval(step, 2200);
+    };
+    const release = () => { home.hold = null; clearInterval(home.albumTimer); mark(null); };
     link.addEventListener('mouseenter', preview);
     link.addEventListener('focus', preview);
-    link.addEventListener('mouseleave', () => { home.hold = null; mark(null); });
-    link.addEventListener('blur', () => { home.hold = null; mark(null); });
+    link.addEventListener('mouseleave', release);
+    link.addEventListener('blur', release);
     li.append(link);
     els.homeIndex.append(li);
   });
@@ -211,7 +222,7 @@ function startReel() {
   step();
   home.timer = setInterval(step, 4500);
 }
-function stopReel() { clearInterval(home.timer); home.timer = null; }
+function stopReel() { clearInterval(home.timer); clearInterval(home.albumTimer); home.timer = null; home.hold = null; }
 
 // ---------- contact sheet ----------
 function showSheet(album) {
