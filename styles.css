@@ -139,6 +139,11 @@ body.lingering .af { opacity: 0 !important; }
 body.lingering .frame { transform: scale(1.035); }
 body.lingering .caption.has-text { opacity: 1; transform: none; transition-delay: .35s; }
 
+/* ---------- page fades ---------- */
+.stage { transition: opacity .3s var(--ease); }
+body.fading .stage { opacity: 0; }
+body.fading-all .side { opacity: 0; transition: opacity .3s var(--ease); }
+
 /* ---------- landing ---------- */
 body.home .side { display: none; }
 .view-home {
@@ -213,5 +218,6 @@ body.home .side { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --linger: 1ms; }
+  .stage, body.fading-all .side { transition: none; }
   .frame, .shutter i { transition: none; }
 }

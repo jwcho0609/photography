@@ -45,19 +45,51 @@ async function load() {
 // ---------- routing ----------
 function route() {
   const [, first, second] = location.hash.split('/');
-  if (!state.albums.length) return show('empty');
-  if (!first) return show('home');
-  if (['about', 'contact'].includes(first)) return show(first);
-  if (first === 'sheet') return showSheet(state.album || state.albums[0]);
+  let view, album = null, n = 1;
+  if (!state.albums.length) view = 'empty';
+  else if (!first) view = 'home';
+  else if (['about', 'contact'].includes(first)) view = first;
+  else if (first === 'sheet') { view = 'sheet'; album = state.album || state.albums[0]; }
+  else {
+    album = state.albums.find((a) => a.slug === first) || state.albums[0];
+    // An album link without a photo number opens its contact sheet first.
+    if (album.slug === first && !second) view = 'sheet';
+    else { view = 'photo'; n = Math.min(Math.max(parseInt(second, 10) || 1, 1), album.photos.length); }
+  }
 
-  const album = state.albums.find((a) => a.slug === first) || state.albums[0];
-  // An album link without a photo number opens its contact sheet first.
-  if (album.slug === first && !second) return showSheet(album);
-  const n = Math.min(Math.max(parseInt(second, 10) || 1, 1), album.photos.length);
-  const sameAlbum = state.album === album;
-  state.album = album;
-  show('photo');
-  if (!sameAlbum || n - 1 !== state.index || !els.img.src) setPhoto(n - 1, !sameAlbum);
+  // Moving to a different page (or a different album) fades; stepping between
+  // photos in the same album keeps the shutter instead.
+  const key = `${view}:${album?.slug || ''}`;
+  const changed = key !== state.key;
+  const swap = () => {
+    if (view === 'sheet') return showSheet(album);
+    if (view !== 'photo') return show(view);
+    const sameAlbum = state.album === album;
+    state.album = album;
+    show('photo');
+    if (!sameAlbum || n - 1 !== state.index || !els.img.src) setPhoto(n - 1, changed || !sameAlbum);
+  };
+  if (!changed) return swap();
+  const wholePage = (view === 'home') !== (state.view === 'home') || !state.key;
+  state.key = key;
+  fade(swap, wholePage);
+}
+
+// Fade the page out, swap what it shows, fade back in.
+const FADE_MS = reducedMotion ? 0 : 300;
+let fadeToken = 0;
+async function fade(swap, wholePage) {
+  const token = ++fadeToken;
+  const body = document.body;
+  body.classList.add('fading');
+  if (wholePage) body.classList.add('fading-all');
+  if (FADE_MS && state.key && body.dataset.ready) await sleep(FADE_MS);
+  if (token !== fadeToken) return;
+  swap();
+  body.dataset.ready = '1';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (token === fadeToken) body.classList.remove('fading', 'fading-all');
+  }));
 }
 
 function show(view) {
