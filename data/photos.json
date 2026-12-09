@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T23:50:47.463Z",
+  "generated": "2026-12-09T23:56:26.854Z",
   "albums": [
     {
       "slug": "peru-fall",
@@ -9,6 +9,7 @@
         {
           "src": "img/peru-fall/r0006238-full.jpg",
           "thumb": "img/peru-fall/r0006238-thumb.jpg",
+          "zoom": "img/peru-fall/r0006238-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -23,6 +24,7 @@
         {
           "src": "img/peru-fall/r0006244-full.jpg",
           "thumb": "img/peru-fall/r0006244-thumb.jpg",
+          "zoom": "img/peru-fall/r0006244-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -44,6 +46,7 @@
         {
           "src": "img/sequoia-kings-canyon/r0005639-full.jpg",
           "thumb": "img/sequoia-kings-canyon/r0005639-thumb.jpg",
+          "zoom": "img/sequoia-kings-canyon/r0005639-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F4.5",
@@ -58,6 +61,7 @@
         {
           "src": "img/sequoia-kings-canyon/r0005672-full.jpg",
           "thumb": "img/sequoia-kings-canyon/r0005672-thumb.jpg",
+          "zoom": "img/sequoia-kings-canyon/r0005672-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F4.5",
@@ -72,6 +76,7 @@
         {
           "src": "img/sequoia-kings-canyon/r0005763-full.jpg",
           "thumb": "img/sequoia-kings-canyon/r0005763-thumb.jpg",
+          "zoom": "img/sequoia-kings-canyon/r0005763-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -86,6 +91,7 @@
         {
           "src": "img/sequoia-kings-canyon/r0005764-full.jpg",
           "thumb": "img/sequoia-kings-canyon/r0005764-thumb.jpg",
+          "zoom": "img/sequoia-kings-canyon/r0005764-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -100,6 +106,7 @@
         {
           "src": "img/sequoia-kings-canyon/r0005787-full.jpg",
           "thumb": "img/sequoia-kings-canyon/r0005787-thumb.jpg",
+          "zoom": "img/sequoia-kings-canyon/r0005787-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F4.5",
@@ -121,6 +128,7 @@
         {
           "src": "img/tokyo/r0005218-full.jpg",
           "thumb": "img/tokyo/r0005218-thumb.jpg",
+          "zoom": "img/tokyo/r0005218-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -135,6 +143,7 @@
         {
           "src": "img/tokyo/r0005220-full.jpg",
           "thumb": "img/tokyo/r0005220-thumb.jpg",
+          "zoom": "img/tokyo/r0005220-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F5.6",
@@ -149,6 +158,7 @@
         {
           "src": "img/tokyo/r0005222-full.jpg",
           "thumb": "img/tokyo/r0005222-thumb.jpg",
+          "zoom": "img/tokyo/r0005222-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -163,6 +173,7 @@
         {
           "src": "img/tokyo/r0005226-full.jpg",
           "thumb": "img/tokyo/r0005226-thumb.jpg",
+          "zoom": "img/tokyo/r0005226-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -177,6 +188,7 @@
         {
           "src": "img/tokyo/r0005231-full.jpg",
           "thumb": "img/tokyo/r0005231-thumb.jpg",
+          "zoom": "img/tokyo/r0005231-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -191,6 +203,7 @@
         {
           "src": "img/tokyo/r0005233-full.jpg",
           "thumb": "img/tokyo/r0005233-thumb.jpg",
+          "zoom": "img/tokyo/r0005233-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F4",
@@ -205,6 +218,7 @@
         {
           "src": "img/tokyo/r0005236-full.jpg",
           "thumb": "img/tokyo/r0005236-thumb.jpg",
+          "zoom": "img/tokyo/r0005236-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -219,6 +233,7 @@
         {
           "src": "img/tokyo/r0005254-full.jpg",
           "thumb": "img/tokyo/r0005254-thumb.jpg",
+          "zoom": "img/tokyo/r0005254-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -233,6 +248,7 @@
         {
           "src": "img/tokyo/r0005258-full.jpg",
           "thumb": "img/tokyo/r0005258-thumb.jpg",
+          "zoom": "img/tokyo/r0005258-zoom.jpg",
           "w": 1334,
           "h": 2000,
           "aperture": "F10",
@@ -247,6 +263,7 @@
         {
           "src": "img/tokyo/r0005267-full.jpg",
           "thumb": "img/tokyo/r0005267-thumb.jpg",
+          "zoom": "img/tokyo/r0005267-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -261,6 +278,7 @@
         {
           "src": "img/tokyo/r0005282-full.jpg",
           "thumb": "img/tokyo/r0005282-thumb.jpg",
+          "zoom": "img/tokyo/r0005282-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -275,6 +293,7 @@
         {
           "src": "img/tokyo/r0005287-full.jpg",
           "thumb": "img/tokyo/r0005287-thumb.jpg",
+          "zoom": "img/tokyo/r0005287-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -289,6 +308,7 @@
         {
           "src": "img/tokyo/r0005305-2-full.jpg",
           "thumb": "img/tokyo/r0005305-2-thumb.jpg",
+          "zoom": "img/tokyo/r0005305-2-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -303,6 +323,7 @@
         {
           "src": "img/tokyo/r0005306-2-full.jpg",
           "thumb": "img/tokyo/r0005306-2-thumb.jpg",
+          "zoom": "img/tokyo/r0005306-2-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F5",
