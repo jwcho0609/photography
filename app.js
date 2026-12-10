@@ -240,7 +240,8 @@ async function showHomePhoto(album, p) {
   els.homePhoto.src = p.src;
   els.homePhoto.alt = p.title || p.caption || `${album.title}`;
   const i = album.photos.indexOf(p);
-  els.homeFrame.href = `#/${album.slug}/${i + 1}`;
+  // The photo on screen and "enter the viewfinder" both lead to this frame.
+  els.homeFrame.href = els.homeEnter.href = `#/${album.slug}/${i + 1}`;
   els.homeAlbum.textContent = album.title;
   els.homeExp.textContent = [p.aperture, p.shutter, p.iso].filter(Boolean).join(' · ');
   els.homePhoto.classList.remove('fading');
