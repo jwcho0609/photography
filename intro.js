@@ -82,7 +82,7 @@
 
   // Strokes, from the pauses in the writing: ㅈ (slash and leg), ㅗ, ㅇ, ㅜ with its tail.
   const B = [0, 0.36, 0.54, 0.79, 1.01], NS = B.length - 1;
-  let SID, NZ, rim, sharp, mask, tmp, tmp2, edge, SINK = [], pics = [], dev = Array(NS).fill(0), glim = Array(NS).fill(0), openS = Array(NS).fill(0);
+  let SID, NZ, rim, sharp, masks = [], tmp, tmp2, edge, SINK = [], pics = [], dev = Array(NS).fill(0), glim = Array(NS).fill(0), openS = Array(NS).fill(0);
   let ready = false, blooms = [], cur = -1, shown = '';
   let offSince = null, lastInk = null, stillAt = { x: -999, y: -999 }, stillSince = 0;
   let fullS = -1, fullT0 = 0, fullClose = null, fullAt = { x: 0, y: 0 }, fullR = 0;
@@ -115,7 +115,8 @@
     SID = new Uint8Array(n);
     for (let i = 0; i < n; i++) { let s = 0; while (s < NS - 1 && T[i] >= B[s + 1]) s++; SID[i] = s; }
     sharp = cv(w, h); sharp.getContext('2d').drawImage(ink, 0, 0);
-    mask = cv(w >> 1, h >> 1); rim = cv(w >> 1, h >> 1); NZ = paper(w >> 1, h >> 1); tmp = cv(w, h); tmp2 = cv(w, h);
+    for (let s = 0; s < NS; s++) masks.push(cv(w >> 1, h >> 1));
+    rim = cv(w >> 1, h >> 1); NZ = paper(w >> 1, h >> 1); tmp = cv(w, h); tmp2 = cv(w, h);
     for (let s = 0; s < NS; s++) {
       const c = cv(w, h), g = c.getContext('2d'), d = g.createImageData(w, h);
       for (let i = 0; i < n; i++) if (A[i] && SID[i] === s) { d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = 255; d.data[i * 4 + 3] = A[i]; }
@@ -160,7 +161,7 @@
     if (s < 0) { lastInk = null; return; }
     cur = s; lastInk = { x, y, s };
     let near = null;
-    for (const b of blooms) if (Math.hypot(b.x - x, b.y - y) < 90 && b.close === null) { near = b; break; }
+    for (const b of blooms) if (b.s === s && b.close === null && Math.hypot(b.x - x, b.y - y) < 90) { near = b; break; }
     if (near) near.seen = now;
     else if (blooms.length < 30) blooms.push({ x, y, s, t0: now, seen: now, close: null, R: 170 + Math.random() * 80 });
   }
@@ -187,33 +188,39 @@
       full.style.webkitMaskImage = full.style.maskImage = m;
       full.classList.toggle('on', fullS >= 0);
     }
-    const w = ink.width, h = ink.height, m = mask.getContext('2d'), op = Array(NS).fill(0);
-    m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mask.width, mask.height); m.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    // Each stroke has its own openings, so one stroke's photo never shows through another stroke's ink.
+    const w = ink.width, h = ink.height, op = Array(NS).fill(0);
+    for (const c of masks) { const m = c.getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, c.width, c.height); m.setTransform(0.5, 0, 0, 0.5, 0, 0); }
     if (fullS >= 0 && fullClose === null) for (const b of blooms) if (b.s === fullS) b.seen = now;
-    if (lastInk) for (const b of blooms) if (b.close === null && Math.hypot(b.x - lastInk.x, b.y - lastInk.y) < 110) b.seen = now;
+    if (lastInk) for (const b of blooms) if (b.close === null && b.s === lastInk.s && Math.hypot(b.x - lastInk.x, b.y - lastInk.y) < 110) b.seen = now;
     blooms = blooms.filter((b) => {
       if (b.close === null && now - b.seen > 1300) b.close = now;
       let r = b.R * ease((now - b.t0) / 650);
       if (b.close !== null) { const c = (now - b.close) / 900; if (c >= 1) return false; r *= 1 - ease(c); }
       op[b.s] = 1;
+      const m = masks[b.s].getContext('2d');
       const g = m.createRadialGradient(b.x, b.y, 0, b.x, b.y, Math.max(1, r));
       g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.45, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       m.fillStyle = g; m.beginPath(); m.arc(b.x, b.y, Math.max(1, r), 0, 7); m.fill();
       return true;
     });
     if (blooms.length) {
-      m.setTransform(1, 0, 0, 1, 0, 0);
-      const md = m.getImageData(0, 0, mask.width, mask.height), dd = md.data;
       const rg = rim.getContext('2d'), rd = rg.createImageData(rim.width, rim.height), rr = rd.data;
-      for (let i = 0, q = 3; i < NZ.length; i++, q += 4) {
-        const a = dd[q]; if (!a) continue;
-        const e = a / 255 - 0.62 * NZ[i] - 0.12, v = e / 0.11;
-        dd[q] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255;
-        // Tide line: where the ink stops, pigment gathers into a soft, uneven stain on the ink side.
-        const t = (e + 0.05) / 0.06, band = Math.exp(-t * t);
-        if (band > 0.02) rr[q] = band * (80 + 70 * NZ[(i * 7) % NZ.length]);
+      for (let s = 0; s < NS; s++) {
+        if (!op[s]) continue;
+        const m = masks[s].getContext('2d'); m.setTransform(1, 0, 0, 1, 0, 0);
+        const md = m.getImageData(0, 0, rim.width, rim.height), dd = md.data;
+        for (let i = 0, q = 3; i < NZ.length; i++, q += 4) {
+          const a = dd[q]; if (!a) continue;
+          const e = a / 255 - 0.62 * NZ[i] - 0.12, v = e / 0.11;
+          dd[q] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255;
+          // Tide line: where the ink stops, pigment gathers into a soft, uneven stain on the ink side.
+          const t = (e + 0.05) / 0.06, band = Math.exp(-t * t);
+          if (band > 0.02) rr[q] = Math.max(rr[q], band * (80 + 70 * NZ[(i * 7) % NZ.length]));
+        }
+        m.putImageData(md, 0, 0);
       }
-      m.putImageData(md, 0, 0); rg.putImageData(rd, 0, 0);
+      rg.putImageData(rd, 0, 0);
     }
     for (let s = 0; s < NS; s++) { if (op[s]) dev[s] = Math.min(1, dev[s] + dt / 1600); else { if (openS[s]) fresh(s); dev[s] = 0; } openS[s] = op[s]; }
     const any = op.some(Boolean);
@@ -234,7 +241,7 @@
       glim[s] += (target - glim[s]) * Math.min(1, dt / 450);
       if (!op[s] || glim[s] < 0.01) continue;
       g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h); cover(g2, photo(pics[s]), 'none');
-      g2.globalCompositeOperation = 'destination-in'; g2.drawImage(mask, 0, 0, w, h); g2.drawImage(edge, 0, 0);
+      g2.globalCompositeOperation = 'destination-in'; g2.drawImage(masks[s], 0, 0, w, h); g2.drawImage(edge, 0, 0);
       k.globalCompositeOperation = 'destination-over'; k.globalAlpha = 0.14 * dev[s] * glim[s]; k.drawImage(tmp2, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over';
     }
     for (let s = 0; s < NS; s++) {
@@ -243,7 +250,7 @@
       t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h);
       // Developing: from a dim, warm, flat latent image under the safelight to the full print.
       cover(t, photo(pics[s]), `sepia(${(1 - d) * 0.9}) grayscale(${(1 - d) * 0.4}) brightness(${0.55 + 0.6 * d}) contrast(${0.75 + 0.3 * d})`);
-      t.globalCompositeOperation = 'destination-in'; t.drawImage(SINK[s], 0, 0); t.drawImage(mask, 0, 0, w, h); k.drawImage(tmp, 0, 0);
+      t.globalCompositeOperation = 'destination-in'; t.drawImage(SINK[s], 0, 0); t.drawImage(masks[s], 0, 0, w, h); k.drawImage(tmp, 0, 0);
     }
     g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h); g2.fillStyle = 'rgb(196,176,142)'; g2.fillRect(0, 0, w, h);
     g2.globalCompositeOperation = 'destination-in'; g2.drawImage(sharp, 0, 0); g2.filter = 'blur(2.5px)'; g2.drawImage(rim, 0, 0, w, h); g2.filter = 'none';
