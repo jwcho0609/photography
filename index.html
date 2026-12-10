@@ -15,6 +15,7 @@
 <body>
   <aside class="side">
     <a class="name" href="#/">조우</a>
+    <a class="all-albums" href="#/albums">all albums</a>
     <nav class="albums" aria-label="Albums"></nav>
     <nav class="meta" aria-label="Pages">
       <a href="#/sheet" data-view="sheet">contact sheet</a>
@@ -80,6 +81,11 @@
     <section class="view view-sheet" hidden>
       <header class="sheet-head"><h1 class="sheet-title"></h1><p class="sheet-note"></p></header>
       <div class="sheet-grid"></div>
+    </section>
+
+    <!-- Every album's contact sheet, one after another -->
+    <section class="view view-albums" hidden>
+      <div class="albums-list"></div>
     </section>
 
     <!-- About: edit freely -->

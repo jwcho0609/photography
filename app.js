@@ -9,13 +9,14 @@ const els = {
   meta: $('.meta'),
   views: {
     home: $('.view-home'), photo: $('.view-photo'), sheet: $('.view-sheet'), about: $('.view-about'),
-    contact: $('.view-contact'), empty: $('.view-empty'),
+    contact: $('.view-contact'), empty: $('.view-empty'), albums: $('.view-albums'),
   },
   wrap: $('.frame-wrap'), frame: $('.frame'), img: $('.photo'), af: $('.af'),
   shutter: $('.shutter'), caption: $('.caption'),
   ap: $('.ap'), ss: $('.ss'), iso: $('.iso'), fl: $('.fl'), count: $('.count'),
   homeIndex: $('.home-index'), homePhoto: $('.home-photo'), homeFrame: $('.home-frame'),
   homeAlbum: $('.home-album'), homeExp: $('.home-exp'), homeEnter: $('.home-enter'),
+  allAlbums: $('.all-albums'), albumsList: $('.albums-list'),
   sheetTitle: $('.sheet-title'), sheetNote: $('.sheet-note'), sheetGrid: $('.sheet-grid'),
 };
 
@@ -39,6 +40,7 @@ async function load() {
     els.albums.append(link);
   }
   buildHome();
+  buildAlbums();
   route();
 }
 
@@ -48,7 +50,7 @@ function route() {
   let view, album = null, n = 1;
   if (!state.albums.length) view = 'empty';
   else if (!first) view = 'home';
-  else if (['about', 'contact'].includes(first)) view = first;
+  else if (['about', 'contact', 'albums'].includes(first)) view = first;
   else if (first === 'sheet') { view = 'sheet'; album = state.album || state.albums[0]; }
   else {
     album = state.albums.find((a) => a.slug === first) || state.albums[0];
@@ -101,6 +103,8 @@ function show(view) {
   view === 'home' ? startReel() : stopReel();
   for (const a of els.albums.children) a.setAttribute('aria-current', String((view === 'photo' || view === 'sheet') && a.dataset.slug === state.album?.slug));
   for (const a of els.meta.children) a.setAttribute('aria-current', String(a.dataset.view === view));
+  els.allAlbums.setAttribute('aria-current', String(view === 'albums'));
+  if (view === 'albums') els.views.albums.scrollTop = 0;
   if (view === 'photo') fit();
 }
 
@@ -279,6 +283,34 @@ function showSheet(album) {
   });
   show('sheet');
   els.sheetGrid.parentElement.scrollTop = 0;
+}
+
+// ---------- all albums: every contact sheet, stacked ----------
+function buildAlbums() {
+  els.albumsList.innerHTML = '';
+  state.albums.forEach((album, n) => {
+    const sec = document.createElement('section');
+    sec.className = 'albums-item';
+    const head = document.createElement('header');
+    head.className = 'sheet-head';
+    const no = document.createElement('span'); no.className = 'albums-no'; no.textContent = String(n + 1).padStart(2, '0');
+    const title = document.createElement('a'); title.className = 'sheet-title'; title.href = `#/${album.slug}`; title.textContent = album.title;
+    const note = document.createElement('p'); note.className = 'sheet-note'; note.textContent = album.note || `${album.photos.length} ${album.photos.length === 1 ? 'frame' : 'frames'}`;
+    head.append(no, title, note);
+    const grid = document.createElement('div');
+    grid.className = 'sheet-grid albums-grid';
+    album.photos.forEach((p, i) => {
+      const a = document.createElement('a');
+      a.href = `#/${album.slug}/${i + 1}`;
+      const num = document.createElement('span'); num.className = 'num'; num.textContent = `▸ ${i + 1}`;
+      const img = document.createElement('img');
+      img.src = p.thumb; img.loading = 'lazy'; img.alt = p.title || p.caption || `${album.title}, photo ${i + 1}`;
+      a.append(num, img);
+      grid.append(a);
+    });
+    sec.append(head, grid);
+    els.albumsList.append(sec);
+  });
 }
 
 // ---------- input ----------
