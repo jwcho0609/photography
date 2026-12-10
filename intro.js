@@ -174,7 +174,11 @@
     const dt = fl ? now - fl : 16; fl = now;
     // Lingering: resting on a stroke for a second lets its photo spill out. It stays while the pointer stays on that stroke.
     if (lastInk && fullS < 0 && now - stillSince > 1000) { fullS = lastInk.s; fullT0 = now; fullClose = null; fullAt = { ...stillAt }; fimg.src = PH[pics[fullS]].f; }
-    if (fullS >= 0 && fullClose === null && offSince !== null && now - offSince > 250) { fullClose = now; offSince = null; }
+    if (fullS >= 0 && fullClose === null && offSince !== null && now - offSince > 250) {
+      fullClose = now; offSince = null;
+      // The stroke's openings recede with the photo, at the same pace.
+      for (const b of blooms) if (b.s === fullS && b.close === null) b.close = now;
+    }
     if (fullS >= 0) {
       const D = Math.hypot(innerWidth, innerHeight);
       let R = D * 1.1 * ease((now - fullT0) / 2200);
@@ -185,8 +189,8 @@
     }
     const w = ink.width, h = ink.height, m = mask.getContext('2d'), op = Array(NS).fill(0);
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mask.width, mask.height); m.setTransform(0.5, 0, 0, 0.5, 0, 0);
-    if (fullS >= 0) for (const b of blooms) if (b.s === fullS) b.seen = now;
-    if (lastInk) for (const b of blooms) if (Math.hypot(b.x - lastInk.x, b.y - lastInk.y) < 110) b.seen = now;
+    if (fullS >= 0 && fullClose === null) for (const b of blooms) if (b.s === fullS) b.seen = now;
+    if (lastInk) for (const b of blooms) if (b.close === null && Math.hypot(b.x - lastInk.x, b.y - lastInk.y) < 110) b.seen = now;
     blooms = blooms.filter((b) => {
       if (b.close === null && now - b.seen > 1300) b.close = now;
       let r = b.R * ease((now - b.t0) / 650);
