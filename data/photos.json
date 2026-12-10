@@ -1,11 +1,26 @@
 {
-  "generated": "2026-12-09T23:56:26.854Z",
+  "generated": "2026-12-10T00:14:52.518Z",
   "albums": [
     {
       "slug": "peru-fall",
       "title": "peru fall",
       "note": null,
       "photos": [
+        {
+          "src": "img/peru-fall/r0006215-full.jpg",
+          "thumb": "img/peru-fall/r0006215-thumb.jpg",
+          "zoom": "img/peru-fall/r0006215-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/1250",
+          "iso": "ISO 200",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2026-11-23T04:17:45.000Z",
+          "title": null,
+          "caption": null
+        },
         {
           "src": "img/peru-fall/r0006238-full.jpg",
           "thumb": "img/peru-fall/r0006238-thumb.jpg",
