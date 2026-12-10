@@ -140,6 +140,16 @@
     }
     return best;
   }
+  function onStroke(x, y, s) {
+    const w = ink.width;
+    for (let dy = -28; dy <= 28; dy += 4) for (let dx = -28; dx <= 28; dx += 4) {
+      const X = Math.round(x + dx), Y = Math.round(y + dy);
+      if (X < 0 || Y < 0 || X >= w || Y >= ink.height) continue;
+      const i = Y * w + X;
+      if (A[i] > 120 && SID[i] === s) return true;
+    }
+    return false;
+  }
   function setMeta(s, big) {
     const p = PH[pics[s]]; if (!p) return;
     const key = s + '|' + pics[s] + '|' + big; if (key === shown) return; shown = key;
@@ -155,9 +165,10 @@
     if (!ready) return;
     const r = ink.getBoundingClientRect(), sc = ink.width / r.width;
     const x = (e.clientX - r.left) * sc, y = (e.clientY - r.top) * sc, now = performance.now();
-    if (Math.hypot(e.clientX - stillAt.x, e.clientY - stillAt.y) > 10) { stillAt = { x: e.clientX, y: e.clientY }; stillSince = now; }
+    if (stillSince === Infinity || Math.hypot(e.clientX - stillAt.x, e.clientY - stillAt.y) > 10) { stillAt = { x: e.clientX, y: e.clientY }; stillSince = now; }
     const s = strokeAt(x, y);
-    if (fullS >= 0) offSince = s === fullS ? null : (offSince ?? now);
+    // The spilled photo stays while any of its stroke's ink is under the pointer, even where strokes cross.
+    if (fullS >= 0) offSince = onStroke(x, y, fullS) ? null : (offSince ?? now);
     if (s < 0) { lastInk = null; return; }
     cur = s; lastInk = { x, y, s };
     let near = null;
@@ -183,7 +194,7 @@
     if (fullS >= 0) {
       const D = Math.hypot(innerWidth, innerHeight);
       let R = D * 1.1 * ease((now - fullT0) / 2200);
-      if (fullClose !== null) { const c = (now - fullClose) / 900; R = Math.min(R, fullR) * (1 - ease(c)); if (c >= 1) { fullS = -1; R = 0; } } else fullR = R;
+      if (fullClose !== null) { const c = (now - fullClose) / 900; R = Math.min(R, fullR) * (1 - ease(c)); if (c >= 1) { fullS = -1; R = 0; stillSince = Infinity; /* wait for a fresh linger */ } } else fullR = R;
       const m = `radial-gradient(circle at ${fullAt.x}px ${fullAt.y}px, #000 ${R * 0.55}px, transparent ${R}px)`;
       full.style.webkitMaskImage = full.style.maskImage = m;
       full.classList.toggle('on', fullS >= 0);
