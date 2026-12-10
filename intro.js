@@ -1,4 +1,4 @@
-// Opening screen: 조우 (jou), "a chance encounter", written in Joe's own hand.
+// Opening screen: 조우 (jou), "an unexpected encounter, meeting by chance", written in Joe's own hand.
 // The ink is replayed from a screen recording of the writing: the R and G channels of
 // assets/jou-time.png hold when each pixel was inked, B holds how much ink is there.
 // Once written, each stroke holds a different photo. Meeting a stroke opens it onto that
@@ -15,7 +15,7 @@
     <p class="intro-whisper">linger on a stroke</p>
     <div class="intro-wrap">
       <canvas class="intro-ink" role="img" aria-label="조우, handwritten"></canvas>
-      <p class="intro-gloss"><b>jou</b> <i>n.</i> — a chance encounter</p>
+      <p class="intro-gloss"><b>jou</b> <i>n.</i> — an unexpected encounter, meeting by chance</p>
       <p class="intro-meta"></p>
     </div>
     <p class="intro-hint">every photo here was one · <a href="#/">enter →</a></p>`;

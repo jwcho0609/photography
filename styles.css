@@ -158,9 +158,13 @@ body.home .side { display: none; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 72px; align-items: center; padding: 56px 72px; overflow-y: auto;
 }
-.home-name { margin: 0 0 24px; font-size: clamp(56px, 8vw, 112px); font-weight: 500; line-height: .95; letter-spacing: -.03em; }
-.home-line { margin: 0; max-width: 38ch; font-size: 14px; line-height: 1.8; color: var(--dim); }
-.home-index { list-style: none; margin: 44px 0 32px; padding: 0; border-top: 1px solid var(--line); counter-reset: roll; }
+.home-head { margin: 0; display: flex; align-items: baseline; gap: 18px; font-weight: 400; }
+.home-jou { font-size: 22px; letter-spacing: .04em; }
+.home-jou:hover { color: var(--accent); }
+.home-head span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.home-pages { display: flex; gap: 20px; margin-top: 40px; font-size: 11px; letter-spacing: .08em; color: var(--dim); }
+.home-pages a:hover { color: var(--accent); }
+.home-index { list-style: none; margin: 28px 0 32px; padding: 0; border-top: 1px solid var(--line); counter-reset: roll; }
 .home-index a {
   display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
   padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px;
@@ -242,7 +246,7 @@ body.intro-open { overflow: hidden; }
 .intro-ink { width: min(52vw, 560px); height: auto; }
 .intro-gloss, .intro-whisper, .intro-hint { opacity: 0; transition: opacity 1.2s; margin: 0; }
 .intro-gloss.on, .intro-whisper.on, .intro-hint.on { opacity: 1; }
-.intro-gloss { font-size: 14px; color: var(--dim); }
+.intro-gloss { font-size: 14px; color: var(--dim); text-align: center; padding: 0 24px; text-wrap: balance; }
 .intro-gloss b { color: var(--ink); font-weight: 500; }
 .intro-gloss i { font-family: Georgia, serif; margin: 0 .15em; }
 .intro-meta { margin: -28px 0 0; min-height: 1.6em; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); opacity: 0; transition: opacity .6s; pointer-events: none; }
