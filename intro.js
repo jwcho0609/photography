@@ -82,7 +82,7 @@
 
   // Strokes, from the pauses in the writing: ㅈ (slash and leg), ㅗ, ㅇ, ㅜ with its tail.
   const B = [0, 0.36, 0.54, 0.79, 1.01], NS = B.length - 1;
-  let SID, NZ, rim, sharp, mask, tmp, tmp2, edge, SINK = [], pics = [], dev = Array(NS).fill(0), openS = Array(NS).fill(0);
+  let SID, NZ, rim, sharp, mask, tmp, tmp2, edge, SINK = [], pics = [], dev = Array(NS).fill(0), glim = Array(NS).fill(0), openS = Array(NS).fill(0);
   let ready = false, blooms = [], cur = -1, shown = '';
   let offSince = null, lastInk = null, stillAt = { x: -999, y: -999 }, stillSince = 0;
   let fullS = -1, fullT0 = 0, fullClose = null, fullAt = { x: 0, y: 0 }, fullR = 0;
@@ -227,10 +227,15 @@
       const sc = Math.max(w / im.naturalWidth, h / im.naturalHeight), pw = im.naturalWidth * sc, ph = im.naturalHeight * sc;
       ctx.filter = flt; ctx.drawImage(im, (w - pw) / 2, (h - ph) / 2, pw, ph); ctx.filter = 'none';
     };
-    if (cur >= 0 && op[cur]) { // a faint glimpse of the photo around the opening
-      g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h); cover(g2, photo(pics[cur]), 'none');
+    // A faint glimpse of the photo around the openings. When the pointer moves to another stroke,
+    // its photo fades in while the last one fades out, rather than swapping.
+    for (let s = 0; s < NS; s++) {
+      const target = s === cur && op[s] ? 1 : 0;
+      glim[s] += (target - glim[s]) * Math.min(1, dt / 450);
+      if (!op[s] || glim[s] < 0.01) continue;
+      g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h); cover(g2, photo(pics[s]), 'none');
       g2.globalCompositeOperation = 'destination-in'; g2.drawImage(mask, 0, 0, w, h); g2.drawImage(edge, 0, 0);
-      k.globalCompositeOperation = 'destination-over'; k.globalAlpha = 0.14 * dev[cur]; k.drawImage(tmp2, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over';
+      k.globalCompositeOperation = 'destination-over'; k.globalAlpha = 0.14 * dev[s] * glim[s]; k.drawImage(tmp2, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over';
     }
     for (let s = 0; s < NS; s++) {
       if (!op[s]) continue;
