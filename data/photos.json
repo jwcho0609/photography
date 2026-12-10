@@ -1,11 +1,26 @@
 {
-  "generated": "2026-12-10T07:32:24.169Z",
+  "generated": "2026-12-10T20:41:45.852Z",
   "albums": [
     {
       "slug": "hong-kong-winter",
       "title": "hong kong winter",
       "note": null,
       "photos": [
+        {
+          "src": "img/hong-kong-winter/r0004568-full.jpg",
+          "thumb": "img/hong-kong-winter/r0004568-thumb.jpg",
+          "zoom": "img/hong-kong-winter/r0004568-zoom.jpg",
+          "w": 1334,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/250",
+          "iso": "ISO 200",
+          "focal": "50MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-12-17T07:45:13.000Z",
+          "title": null,
+          "caption": null
+        },
         {
           "src": "img/hong-kong-winter/r0004580-full.jpg",
           "thumb": "img/hong-kong-winter/r0004580-thumb.jpg",
@@ -100,6 +115,21 @@
           "src": "img/hong-kong-winter/r0004657-2-full.jpg",
           "thumb": "img/hong-kong-winter/r0004657-2-thumb.jpg",
           "zoom": "img/hong-kong-winter/r0004657-2-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/125",
+          "iso": "ISO 5000",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-12-18T11:15:10.000Z",
+          "title": null,
+          "caption": null
+        },
+        {
+          "src": "img/hong-kong-winter/r0004657-full.jpg",
+          "thumb": "img/hong-kong-winter/r0004657-thumb.jpg",
+          "zoom": "img/hong-kong-winter/r0004657-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -429,6 +459,110 @@
       ]
     },
     {
+      "slug": "los-angeles",
+      "title": "los angeles",
+      "note": null,
+      "photos": [
+        {
+          "src": "img/los-angeles/r0004360-full.jpg",
+          "thumb": "img/los-angeles/r0004360-thumb.jpg",
+          "zoom": "img/los-angeles/r0004360-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/400",
+          "iso": "ISO 100",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-10-08T18:39:09.000Z",
+          "title": null,
+          "caption": null
+        },
+        {
+          "src": "img/los-angeles/r0004469-full.jpg",
+          "thumb": "img/los-angeles/r0004469-thumb.jpg",
+          "zoom": "img/los-angeles/r0004469-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F16",
+          "shutter": "1/125",
+          "iso": "ISO 320",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-10-11T17:44:34.000Z",
+          "title": null,
+          "caption": null
+        },
+        {
+          "src": "img/los-angeles/r0004476-full.jpg",
+          "thumb": "img/los-angeles/r0004476-thumb.jpg",
+          "zoom": "img/los-angeles/r0004476-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F10",
+          "shutter": "1/125",
+          "iso": "ISO 200",
+          "focal": "50MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-10-11T18:00:07.000Z",
+          "title": null,
+          "caption": null
+        },
+        {
+          "src": "img/los-angeles/r0004481-full.jpg",
+          "thumb": "img/los-angeles/r0004481-thumb.jpg",
+          "zoom": "img/los-angeles/r0004481-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F10",
+          "shutter": "1/800",
+          "iso": "ISO 200",
+          "focal": "50MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-10-11T18:23:57.000Z",
+          "title": null,
+          "caption": null
+        },
+        {
+          "src": "img/los-angeles/r0004557-full.jpg",
+          "thumb": "img/los-angeles/r0004557-thumb.jpg",
+          "zoom": "img/los-angeles/r0004557-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/125",
+          "iso": "ISO 640",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2025-11-28T00:52:16.000Z",
+          "title": null,
+          "caption": null
+        }
+      ]
+    },
+    {
+      "slug": "new-york",
+      "title": "new york",
+      "note": null,
+      "photos": [
+        {
+          "src": "img/new-york/r0005337-full.jpg",
+          "thumb": "img/new-york/r0005337-thumb.jpg",
+          "zoom": "img/new-york/r0005337-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F2.8",
+          "shutter": "1/125",
+          "iso": "ISO 2500",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2026-04-28T08:10:13.000Z",
+          "title": null,
+          "caption": null
+        }
+      ]
+    },
+    {
       "slug": "peru-fall",
       "title": "peru fall",
       "note": null,
@@ -520,6 +654,28 @@
           "focal": "50MM",
           "camera": "RICOH GR IIIx",
           "taken": "2026-11-23T11:48:28.000Z",
+          "title": null,
+          "caption": null
+        }
+      ]
+    },
+    {
+      "slug": "seoul",
+      "title": "seoul",
+      "note": null,
+      "photos": [
+        {
+          "src": "img/seoul/r0004901-full.jpg",
+          "thumb": "img/seoul/r0004901-thumb.jpg",
+          "zoom": "img/seoul/r0004901-zoom.jpg",
+          "w": 1333,
+          "h": 2000,
+          "aperture": "F7.1",
+          "shutter": "1/4000",
+          "iso": "ISO 200",
+          "focal": "40MM",
+          "camera": "RICOH GR IIIx",
+          "taken": "2026-01-01T15:01:56.000Z",
           "title": null,
           "caption": null
         }
