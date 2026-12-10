@@ -253,6 +253,11 @@ async function showHomePhoto(album, p) {
 
 function startReel() {
   if (!home.reel.length || home.timer) return;
+  // While the opening screen is up, the album page underneath waits, so its photos don't compete for the connection.
+  if (document.body.classList.contains('intro-open')) {
+    addEventListener('introdone', () => { if (state.view === 'home') startReel(); }, { once: true });
+    return;
+  }
   const step = () => {
     if (home.hold) return;
     const [a, p] = home.reel[home.i % home.reel.length];
@@ -433,6 +438,10 @@ els.frame.addEventListener('pointerup', (e) => {
 });
 els.frame.addEventListener('pointercancel', () => { clearTimeout(holdTimer); stopLinger(); });
 els.frame.addEventListener('contextmenu', (e) => { if (held) e.preventDefault(); });
+// On touch screens a long press is for lingering, not for the save/share menu.
+let lastPointerType = 'mouse';
+addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType; }, true);
+addEventListener('contextmenu', (e) => { if (lastPointerType !== 'mouse' && e.target.closest('img, canvas, .frame, .home-frame, .sheet-grid')) e.preventDefault(); });
 // After a hold or swipe, ignore the click that follows.
 function swallow(e) {
   if (!held) return false;

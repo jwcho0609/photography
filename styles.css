@@ -11,6 +11,10 @@
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
+body { height: 100dvh; }
+/* Long-pressing a photo on a phone lingers on it, rather than opening the save/share menu. */
+img, canvas { -webkit-touch-callout: none; -webkit-user-drag: none; }
+@media (hover: none) { img, canvas, .frame, .sheet-grid a, .home-frame { -webkit-user-select: none; user-select: none; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -54,8 +58,9 @@ kbd { font: inherit; border: 1px solid currentColor; padding: 1px 6px; margin: 0
 .meta { margin-top: auto; }
 
 /* ---------- stage ---------- */
-.stage { flex: 1; min-width: 0; position: relative; display: flex; }
-.view { flex: 1; min-width: 0; }
+.stage { flex: 1; min-width: 0; min-height: 0; position: relative; display: flex; }
+/* min-height: 0 lets a page be shorter than its content, so it scrolls inside itself (otherwise phones can't scroll it at all). */
+.view { flex: 1; min-width: 0; min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .view-photo {
   display: flex;
   flex-direction: column;
