@@ -229,3 +229,26 @@ body.home .side { display: none; }
   .stage, body.fading-all .side { transition: none; }
   .frame, .shutter i { transition: none; }
 }
+
+/* ---------- opening screen: 조우 ---------- */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); transition: opacity .8s; touch-action: none; }
+.intro.gone { opacity: 0; pointer-events: none; }
+body.intro-open { overflow: hidden; }
+.intro-full { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.intro-full.on { opacity: .62; }
+.intro-full img { width: 100%; height: 100%; object-fit: cover; }
+.intro-full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12,12,11,0) 50%, rgba(12,12,11,.8) 78%); }
+.intro-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.intro-ink { width: min(52vw, 560px); height: auto; }
+.intro-gloss, .intro-whisper, .intro-hint { opacity: 0; transition: opacity 1.2s; margin: 0; }
+.intro-gloss.on, .intro-whisper.on, .intro-hint.on { opacity: 1; }
+.intro-gloss { font-size: 14px; color: var(--dim); }
+.intro-gloss b { color: var(--ink); font-weight: 500; }
+.intro-gloss i { font-family: Georgia, serif; margin: 0 .15em; }
+.intro-meta { margin: -28px 0 0; min-height: 1.6em; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); opacity: 0; transition: opacity .6s; pointer-events: none; }
+.intro-meta.on { opacity: .9; pointer-events: auto; }
+.intro-meta b { color: var(--accent); font-weight: 400; }
+.intro-meta a, .intro-hint a { color: var(--accent); text-decoration: none; }
+.intro-whisper { position: absolute; top: 44px; left: 0; right: 0; text-align: center; font: italic 15px/1.4 Georgia, serif; color: var(--dim); }
+.intro-hint { position: absolute; bottom: 48px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+@media (max-width: 600px) { .intro-ink { width: 84vw; } .intro-wrap { gap: 28px; } }
