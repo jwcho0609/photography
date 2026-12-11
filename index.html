@@ -87,7 +87,10 @@
     <!-- Every album's contact sheet, one after another -->
     <section class="view view-map" hidden>
       <div class="map-head"><h1>map</h1><p class="map-note"></p></div>
-      <div class="map-world"><div class="map-pins"></div></div>
+      <div class="map-view">
+        <div class="map-world"><div class="map-pins"></div></div>
+        <div class="map-zoom"><button type="button" class="zin" aria-label="Zoom in">+</button><button type="button" class="zout" aria-label="Zoom out">−</button><button type="button" class="zfit" aria-label="Show the whole map">fit</button></div>
+      </div>
       <ol class="map-list" aria-label="Places"></ol>
     </section>
 

@@ -490,7 +490,13 @@ function buildMap() {
     card.append(img, t, c); pin.append(card);
     pin.setAttribute('aria-label', `${a.title}, ${a.photos.length} frames`);
     // Thumbnails load the first time someone reaches for a pin.
-    const warm = () => { if (!img.src) img.src = img.dataset.src; };
+    const warm = () => {
+      if (!img.src) img.src = img.dataset.src;
+      // Open the card toward the room that's left, wherever the pin sits after zooming.
+      const r = pin.getBoundingClientRect(), v = $('.map-view').getBoundingClientRect();
+      pin.classList.toggle('west', r.x - v.x > v.width - 180);
+      pin.classList.toggle('south', r.y - v.y < 170);
+    };
     pin.addEventListener('pointerenter', warm); pin.addEventListener('focus', warm);
     // On touch, the first tap shows the card and the second opens the album.
     pin.addEventListener('click', (e) => {
@@ -510,12 +516,60 @@ function buildMap() {
     l.addEventListener('focus', on(true)); l.addEventListener('blur', on(false));
     li.append(l); list.append(li);
   });
-  // Cards near the right edge open to the left; near the top they open below.
-  for (const pin of pins.children) {
-    const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
-    pin.classList.toggle('west', x > 70);
-    pin.classList.toggle('south', y < 30);
-  }
+  mapZoom();
+}
+
+// Zoom with the wheel, a pinch, a double-click or the buttons; drag to look around.
+function mapZoom() {
+  const view = $('.map-view'), world = $('.map-world');
+  if (view.dataset.ready) return; view.dataset.ready = '1';
+  let z = 1, tx = 0, ty = 0, moved = false;
+  const MAX = 2.5;
+  const apply = (ease = false) => {
+    const W = view.clientWidth, H = view.clientHeight;
+    z = Math.min(MAX, Math.max(1, z));
+    tx = Math.min(0, Math.max(W - W * z, tx)); ty = Math.min(0, Math.max(H - H * z, ty));
+    world.classList.toggle('ease', ease);
+    world.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
+    view.style.setProperty('--z', z);
+    view.classList.toggle('zoomed', z > 1.01);
+    $('.zin', view).disabled = z >= MAX - .01; $('.zout', view).disabled = $('.zfit', view).disabled = z <= 1.01;
+  };
+  const zoomAt = (px, py, nz, ease) => { nz = Math.min(MAX, Math.max(1, nz)); tx = px - (px - tx) * nz / z; ty = py - (py - ty) * nz / z; z = nz; apply(ease); };
+  const local = (e) => { const r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  view.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = local(e); zoomAt(x, y, z * Math.exp(-e.deltaY * .0025)); }, { passive: false });
+  view.addEventListener('dblclick', (e) => { if (e.target.closest('.map-zoom')) return; const [x, y] = local(e); zoomAt(x, y, z * 2, true); });
+  $('.zin', view).addEventListener('click', () => zoomAt(view.clientWidth / 2, view.clientHeight / 2, z * 1.6, true));
+  $('.zout', view).addEventListener('click', () => zoomAt(view.clientWidth / 2, view.clientHeight / 2, z / 1.6, true));
+  $('.zfit', view).addEventListener('click', () => { z = 1; tx = ty = 0; apply(true); });
+  const pts = new Map(); let start = null;
+  view.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.map-zoom')) return;
+    pts.set(e.pointerId, local(e)); moved = false;
+    start = { z, tx, ty, pts: new Map(pts) };
+    if (z > 1.01 || pts.size > 1) view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, local(e));
+    const [a, b] = [...pts.values()], [a0, b0] = [...start.pts.values()];
+    if (pts.size >= 2 && b && b0) {               // pinch: scale around the fingers' midpoint
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]), d0 = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) || 1;
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, m0x = (a0[0] + b0[0]) / 2, m0y = (a0[1] + b0[1]) / 2;
+      const nz = Math.min(MAX, Math.max(1, start.z * d / d0));
+      tx = mx - (m0x - start.tx) * nz / start.z; ty = my - (m0y - start.ty) * nz / start.z; z = nz; moved = true; apply();
+    } else if (z > 1.01) {                         // drag to pan
+      const dx = a[0] - a0[0], dy = a[1] - a0[1];
+      if (Math.hypot(dx, dy) > 4) { moved = true; view.classList.add('dragging'); }
+      tx = start.tx + dx; ty = start.ty + dy; apply();
+    }
+  });
+  const end = (e) => { pts.delete(e.pointerId); view.classList.remove('dragging'); start = pts.size ? { z, tx, ty, pts: new Map(pts) } : null; };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  // A drag that ends on a pin shouldn't open it.
+  view.addEventListener('click', (e) => { if (moved && e.target.closest('.map-pin')) { e.preventDefault(); e.stopImmediatePropagation(); } moved = false; }, true);
+  new ResizeObserver(() => apply()).observe(view);
+  apply();
 }
 
 // ---------- input ----------

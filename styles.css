@@ -213,12 +213,21 @@ body.home .side { display: none; }
 .map-head { display: flex; align-items: baseline; gap: 24px; }
 .map-head h1 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .map-note { margin: 0; color: var(--dim); font-size: 12px; }
-.map-world { position: relative; width: 100%; max-width: 1200px; margin: auto 0; aspect-ratio: 1000 / 394; }
+.map-view { position: relative; width: 100%; max-width: 1200px; margin: auto 0; aspect-ratio: 1000 / 394; overflow: hidden; touch-action: pan-y; cursor: grab; --z: 1; }
+.map-view.zoomed { touch-action: none; }
+.map-view.dragging { cursor: grabbing; }
+.map-world { position: absolute; inset: 0; transform-origin: 0 0; }
+.map-world.ease { transition: transform .45s var(--ease); }
+.map-zoom { position: absolute; right: 0; bottom: 0; display: flex; gap: 4px; z-index: 5; }
+.map-zoom button { font: inherit; font-size: 12px; min-width: 28px; height: 26px; color: var(--dim); background: rgba(12,12,11,.85); border: 1px solid var(--line); cursor: pointer; transition: color .2s, border-color .2s, opacity .2s; }
+.map-zoom button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.map-zoom button:disabled { opacity: .3; cursor: default; }
 .map-world::before { content: ""; position: absolute; inset: 0; background: url(assets/world.svg) center / 100% 100% no-repeat; opacity: .22; }
 .map-pins { position: absolute; inset: 0; }
-.map-pin { position: absolute; width: 0; height: 0; z-index: 1; }
+.map-pin { position: absolute; width: 0; height: 0; z-index: 1; transform: scale(calc(1 / var(--z))); }
 .map-pin:hover, .map-pin:focus-visible, .map-pin.open { z-index: 3; outline: none; }
-.map-pin::before { content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; } /* an easy target */
+.map-pin::before { content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; } /* the dot, with a little room */
+.map-pin .ring, .map-pin .dot { pointer-events: none; }
 .map-pin .dot { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .8; transition: transform .3s var(--ease), opacity .3s; }
 .map-pin .ring { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; transform: scale(.1); animation: ripple 5.4s cubic-bezier(.2,.6,.3,1) infinite; animation-delay: var(--d, 0s); }
 .map-pin:hover .dot, .map-pin:focus-visible .dot, .map-pin.open .dot { transform: scale(1.5); opacity: 1; }
