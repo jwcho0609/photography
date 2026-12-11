@@ -183,12 +183,9 @@
     const p = PH[pics[s]]; if (!p) return;
     const key = s + '|' + pics[s] + '|' + big; if (key === shown) return; shown = key;
     meta.textContent = '';
-    const b = document.createElement('b'); b.textContent = p.cap || p.album;
-    meta.append(b, document.createTextNode('  ·  ' + (p.cap ? p.album + '  ·  ' : '') + p.exp));
-    if (big) {
-      const a = document.createElement('a'); a.href = `#/${p.slug}/${p.n}`; a.textContent = '  ·  step inside →';
-      meta.append(a); // following it changes the hash, which closes this screen
-    }
+    const b = document.createElement('b'); b.textContent = p.album;
+    meta.append(b);
+    if (p.exp) meta.append('  ·  ' + p.exp);
   }
   function meet(e) {
     if (!ready) return;
