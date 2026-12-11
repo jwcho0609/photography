@@ -421,6 +421,33 @@ function buildAlbums() {
   });
 }
 
+// ---------- about: the name in three spellings ----------
+(() => {
+  const box = $('.name-cycle'); if (!box) return;
+  const words = ['Joe', '조우', 'Jou'];
+  let i = 0, timer = null;
+  const widthOf = (w) => { const m = document.createElement('span'); m.textContent = w; m.style.cssText = 'position:absolute;visibility:hidden'; box.append(m); const x = m.getBoundingClientRect().width; m.remove(); return x; };
+  // The old spelling drifts up and out while the new one rises in, and the sentence eases to the new width.
+  const next = () => {
+    if (!box.offsetWidth) return; // the about page isn't showing
+    i = (i + 1) % words.length;
+    const old = box.querySelector('span:not(.out)');
+    box.style.width = `${box.getBoundingClientRect().width}px`;
+    const neu = document.createElement('span'); neu.textContent = words[i]; neu.className = 'in';
+    box.append(neu);
+    void neu.offsetWidth;
+    box.style.width = `${widthOf(words[i])}px`;
+    old.classList.add('out'); neu.classList.remove('in');
+    box.setAttribute('aria-label', words[i]);
+    setTimeout(() => old.remove(), 950);
+  };
+  const run = () => { clearInterval(timer); if (!reducedMotion) timer = setInterval(next, 3000); };
+  // Hover or tap moves it along at once.
+  box.addEventListener('pointerenter', () => { next(); run(); });
+  box.addEventListener('click', () => { next(); run(); });
+  run();
+})();
+
 // ---------- input ----------
 // A click while zoomed just zooms back out.
 $('.hit.prev').addEventListener('click', (e) => { if (!swallow(e)) zoomed() ? resetZoom() : go(-1); });
