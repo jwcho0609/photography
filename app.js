@@ -388,6 +388,34 @@ function buildAlbums() {
       a.append(num, img);
       grid.append(a);
     });
+    // One sliding row per album; "open" lays the whole sheet out.
+    const tools = document.createElement('div'); tools.className = 'strip-tools';
+    const mk = (cls, label, txt) => { const b = document.createElement('button'); b.className = cls; b.type = 'button'; b.setAttribute('aria-label', label); b.textContent = txt; tools.append(b); return b; };
+    const prev = mk('strip-prev', 'Slide left', '←');
+    const next = mk('strip-next', 'Slide right', '→');
+    const open = mk('strip-open', 'Show every frame', 'open');
+    head.append(tools);
+    const by = (d) => grid.scrollBy({ left: d * grid.clientWidth * .8, behavior: reducedMotion ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => by(-1));
+    next.addEventListener('click', () => by(1));
+    const ends = () => {
+      const max = grid.scrollWidth - grid.clientWidth;
+      const opened = sec.classList.contains('open');
+      sec.classList.toggle('fits', max < 4 && !opened);
+      prev.disabled = opened || grid.scrollLeft < 4;
+      next.disabled = opened || grid.scrollLeft > max - 4;
+      sec.classList.toggle('more-r', !opened && grid.scrollLeft < max - 4);
+      sec.classList.toggle('more-l', !opened && grid.scrollLeft > 4);
+    };
+    open.addEventListener('click', () => {
+      const o = sec.classList.toggle('open');
+      open.textContent = o ? 'close' : 'open';
+      open.setAttribute('aria-expanded', o);
+      if (!o) { grid.scrollLeft = 0; if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' }); }
+      ends();
+    });
+    grid.addEventListener('scroll', ends, { passive: true });
+    new ResizeObserver(ends).observe(grid);
     sec.append(head, grid);
     els.albumsList.append(sec);
   });
