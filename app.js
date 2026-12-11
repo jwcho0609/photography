@@ -135,10 +135,13 @@ async function setPhoto(i, instant = false) {
 
   resetZoom();
   delete els.img.dataset.zoomed;
+  // If the new photo has a different shape, let the corners slide to it
+  // while the shutter is still closed, then open onto the new frame.
+  const moved = fit(!instant && !reducedMotion);
+  if (moved) await sleep(620);
   els.img.src = p.src;
   els.af.classList.remove('on');
   els.img.alt = p.title || p.caption || `${album.title}, photo ${i + 1}`;
-  fit();
   updateReadout(p, i, len);
   els.img.classList.remove('loading');
   requestAnimationFrame(() => els.shutter.classList.remove('closed'));
@@ -167,18 +170,28 @@ function updateReadout(p, i, len) {
 }
 
 // Size the frame to the photo so the viewfinder corners hug its edges.
-function fit() {
+// Returns true when the frame changes size with a slide.
+function fit(animate = false) {
   const p = state.album?.photos[state.index];
-  if (!p || state.view !== 'photo') return;
+  if (!p || state.view !== 'photo') return false;
   const margin = innerWidth < 760 ? 20 : 36;
   const W = els.wrap.clientWidth - margin;
   const H = els.wrap.clientHeight - margin;
   const r = p.w / p.h;
-  const w = Math.min(W, H * r);
-  els.frame.style.width = `${Math.round(w)}px`;
-  els.frame.style.height = `${Math.round(w / r)}px`;
+  const w = Math.round(Math.min(W, H * r)), h = Math.round(w / r);
+  return size(els.frame, w, h, animate);
 }
-new ResizeObserver(fit).observe(els.wrap);
+function size(el, w, h, animate) {
+  const ow = parseFloat(el.style.width) || 0, oh = parseFloat(el.style.height) || 0;
+  const moved = animate && ow > 0 && (Math.abs(ow - w) > 2 || Math.abs(oh - h) > 2);
+  el.classList.toggle('snap', !moved);
+  if (!moved) void el.offsetWidth;
+  el.style.width = `${w}px`;
+  el.style.height = `${h}px`;
+  return moved;
+}
+new ResizeObserver(() => { fit(); homeFit(); }).observe(els.wrap);
+new ResizeObserver(() => homeFit()).observe(els.homeFrame.parentElement);
 
 const go = (d) => { if (state.view === 'photo') setPhoto(state.index + d); };
 
@@ -230,6 +243,17 @@ function buildHome() {
   if (state.albums[0]) els.homeEnter.href = `#/${state.albums[0].slug}/1`;
 }
 
+// Size the landing frame to the photo's shape so its corners can slide.
+function homeFit(animate = false) {
+  const p = home.photo;
+  if (!p || state.view !== 'home') return false;
+  const W = els.homeFrame.parentElement.clientWidth;
+  const H = innerHeight * (innerWidth < 760 ? .52 : .66);
+  const r = p.w / p.h;
+  const w = Math.round(Math.min(W, H * r)), h = Math.round(w / r);
+  return size(els.homeFrame, w, h, animate);
+}
+
 let homeToken = 0;
 async function showHomePhoto(album, p) {
   const token = ++homeToken;
@@ -241,6 +265,11 @@ async function showHomePhoto(album, p) {
     await Promise.all([ready, sleep(350)]);
   } else await ready;
   if (token !== homeToken) return;
+  home.photo = p;
+  if (homeFit(!reducedMotion && els.homePhoto.src)) {
+    await sleep(620);
+    if (token !== homeToken) return;
+  }
   els.homePhoto.src = p.src;
   els.homePhoto.alt = p.title || p.caption || `${album.title}`;
   const i = album.photos.indexOf(p);
