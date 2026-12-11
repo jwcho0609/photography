@@ -39,6 +39,10 @@ async function load() {
     link.textContent = a.title;
     els.albums.append(link);
   }
+  const marker = document.createElement('span');
+  marker.className = 'albums-marker'; marker.setAttribute('aria-hidden', 'true'); marker.textContent = '▸';
+  els.albums.append(marker);
+  new ResizeObserver(() => moveMarker(true)).observe(els.albums);
   buildHome();
   buildAlbums();
   route();
@@ -101,7 +105,8 @@ function show(view) {
   for (const [k, el] of Object.entries(els.views)) el.hidden = k !== view;
   document.body.classList.toggle('home', view === 'home');
   view === 'home' ? startReel() : stopReel();
-  for (const a of els.albums.children) a.setAttribute('aria-current', String((view === 'photo' || view === 'sheet') && a.dataset.slug === state.album?.slug));
+  for (const a of els.albums.querySelectorAll('a')) a.setAttribute('aria-current', String((view === 'photo' || view === 'sheet') && a.dataset.slug === state.album?.slug));
+  moveMarker();
   for (const a of els.meta.children) a.setAttribute('aria-current', String(a.dataset.view === view));
   els.allAlbums.setAttribute('aria-current', String(view === 'albums'));
   if (view === 'albums') els.views.albums.scrollTop = 0;
@@ -110,6 +115,21 @@ function show(view) {
 
 function setHash(hash) {
   try { history.replaceState(null, '', hash); } catch { /* some embedded viewers block this */ }
+}
+
+// The sidebar arrow glides to the selected album (it appears in place the first time).
+function moveMarker(snap = false) {
+  const m = els.albums.querySelector('.albums-marker');
+  const cur = els.albums.querySelector('a[aria-current="true"]');
+  if (!m) return;
+  if (!cur) { m.classList.remove('on'); return; }
+  const first = !m.classList.contains('on');
+  m.classList.toggle('snap', snap || first);
+  // Line it up with the first line of the album's name.
+  const lh = parseFloat(getComputedStyle(cur).lineHeight) || cur.offsetHeight;
+  m.style.transform = `translate(${cur.offsetLeft}px, ${cur.offsetTop + (Math.min(lh, cur.offsetHeight) - m.offsetHeight) / 2}px)`;
+  void m.offsetWidth;
+  m.classList.add('on');
 }
 
 // ---------- photo ----------

@@ -48,12 +48,19 @@ kbd { font: inherit; border: 1px solid currentColor; padding: 1px 6px; margin: 0
 .albums, .meta { display: flex; flex-direction: column; gap: 12px; }
 .all-albums { color: var(--dim); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 14px; margin-bottom: -6px; border-bottom: 1px solid var(--line); }
 .all-albums:hover, .all-albums[aria-current="true"] { color: var(--accent); }
-.albums a, .meta a { color: var(--dim); }
+.albums a, .meta a { color: var(--dim); transition: color .35s var(--ease); }
 .albums a[aria-current="true"], .meta a[aria-current="true"] { color: var(--accent); }
-.albums a { position: relative; }
-/* The selected album shifts right to make room for the arrow; a wrapped second line stays aligned with the first. */
+.albums a:hover, .meta a:hover { color: var(--ink); }
+.albums a[aria-current="true"]:hover { color: var(--accent); }
+.albums { position: relative; }
+/* The selected album slides right to make room for the arrow, and one arrow glides between albums.
+   A wrapped second line stays aligned with the first. */
+.albums a { position: relative; transition: color .35s var(--ease), padding-left .45s var(--ease); }
+.albums a:hover { padding-left: .45em; }
 .albums a[aria-current="true"] { padding-left: 1.3em; }
-.albums a[aria-current="true"]::before { content: '▸'; position: absolute; left: 0; }
+.albums-marker { position: absolute; left: 0; top: 0; color: var(--accent); pointer-events: none; opacity: 0; transition: transform .5s var(--ease), opacity .3s var(--ease); }
+.albums-marker.on { opacity: 1; }
+.albums-marker.snap { transition: opacity .3s var(--ease); }
 .albums a .n { opacity: .5; margin-left: 6px; }
 .meta { margin-top: auto; }
 
@@ -292,7 +299,7 @@ body.home .side { display: none; }
 @media (prefers-reduced-motion: reduce) {
   :root { --linger: 1ms; }
   .stage, body.fading-all .side { transition: none; }
-  .frame, .home-frame, .shutter i { transition: none; }
+  .frame, .home-frame, .shutter i, .albums a, .albums-marker { transition: none; }
   .pin i { animation: none; } .pin, .map-inner { transition: none; }
 }
 
