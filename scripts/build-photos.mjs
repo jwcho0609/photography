@@ -135,6 +135,7 @@ async function main() {
       slug,
       title: info.title || titleFrom(dir),
       note: info.note || null,
+      place: info.place || null, // optional [lat, lon] for the landing map
       photos: photos.map(({ file, ...p }) => p),
     });
     console.log(`  ${slug}: ${photos.length} photos`);

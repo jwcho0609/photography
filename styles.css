@@ -166,6 +166,19 @@ body.home .side { display: none; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 72px; align-items: center; padding: 56px 72px; overflow-y: auto;
 }
+.view-home { position: relative; isolation: isolate; }
+.home-map { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.map-inner {
+  position: absolute; left: 50%; top: 50%; width: max(112vw, 150vh); aspect-ratio: 1000 / 394;
+  transform: translate(calc(-50% + var(--mx, 0px)), calc(-50% + var(--my, 0px))); transition: transform 1.6s var(--ease);
+}
+.map-inner::before { content: ""; position: absolute; inset: 0; background: url(assets/world.svg) center / 100% 100% no-repeat; opacity: .085; }
+.pin { position: absolute; left: var(--px, -99%); top: var(--py, -99%); width: 0; height: 0; opacity: 0; transition: opacity .5s var(--ease); }
+.pin.on { opacity: .5; }
+.pin::after { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px 0 rgba(242,184,75,.2); }
+.pin i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; transform: scale(.1); animation: ripple 5.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.pin i:nth-child(2) { animation-delay: 1.8s; } .pin i:nth-child(3) { animation-delay: 3.6s; }
+@keyframes ripple { 0% { opacity: .45; transform: scale(.1); } 100% { opacity: 0; transform: scale(1.6); } }
 .home-head { margin: 0; display: flex; align-items: baseline; gap: 18px; font-weight: 400; }
 .home-jou { font-size: 22px; letter-spacing: .04em; }
 .home-jou:hover { color: var(--accent); }
@@ -248,6 +261,7 @@ body.home .side { display: none; }
   :root { --linger: 1ms; }
   .stage, body.fading-all .side { transition: none; }
   .frame, .home-frame, .shutter i { transition: none; }
+  .pin i { animation: none; } .pin, .map-inner { transition: none; }
 }
 
 /* ---------- opening screen: 조우 ---------- */

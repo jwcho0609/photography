@@ -254,6 +254,51 @@ function homeFit(animate = false) {
   return size(els.homeFrame, w, h, animate);
 }
 
+// Where each album was made, for the map behind the landing page.
+// An album can also set "place": [lat, lon] in its album.json.
+const PLACES = {
+  'peru': [-13.53, -71.97], 'cusco': [-13.53, -71.97], 'hong-kong': [22.32, 114.17], 'tokyo': [35.68, 139.69],
+  'kyoto': [35.01, 135.77], 'osaka': [34.69, 135.5], 'seoul': [37.57, 126.98], 'los-angeles': [34.05, -118.24],
+  'new-york': [40.71, -74.01], 'sequoia': [36.49, -118.57], 'yosemite': [37.75, -119.59], 'san-francisco': [37.77, -122.42],
+  'paris': [48.86, 2.35], 'london': [51.51, -0.13], 'taipei': [25.03, 121.57], 'busan': [35.18, 129.08],
+};
+const placeOf = (a) => a.place || Object.entries(PLACES).find(([k]) => a.slug.includes(k))?.[1] || null;
+const els2 = { mapInner: $('.map-inner'), pin: $('.pin') };
+function pinTo(album) {
+  const ll = album && placeOf(album);
+  const moved = home.at !== album;
+  home.at = album;
+  if (!ll) { els2.pin.classList.remove('on'); return; }
+  const place = () => {
+    if (home.at !== album) return;
+    const [lat, lon] = ll;
+    const fx = (lon + 180) / 360, fy = (84 - lat) / 142; // matches assets/world.svg
+    els2.pin.style.setProperty('--px', `${fx * 100}%`);
+    els2.pin.style.setProperty('--py', `${fy * 100}%`);
+    // On narrow screens the map is wider than the screen: pan so the pin stays in view.
+    const w = els2.mapInner.offsetWidth, vw = innerWidth;
+    const off = w > vw * 1.2 ? Math.max(-(w - vw) / 2, Math.min((w - vw) / 2, (0.5 - fx) * w)) : 0;
+    els2.mapInner.style.setProperty('--mx', `${Math.round(off)}px`);
+    // On phones the photo sits on top: slide the map so the pin shows just below it.
+    let offY = 0;
+    if (innerWidth < 760) {
+      const h = els2.mapInner.offsetHeight;
+      const want = els.homeFrame.parentElement.getBoundingClientRect().bottom + 34;
+      offY = want - (innerHeight / 2 - h / 2 + fy * h);
+    }
+    els2.mapInner.style.setProperty('--my', `${Math.round(offY)}px`);
+    els2.pin.classList.add('on');
+  };
+  // A new place: fade the pin out, move it while hidden, fade it back in.
+  if (moved && els2.pin.classList.contains('on') && !reducedMotion) {
+    els2.pin.classList.remove('on');
+    clearTimeout(home.pinTimer);
+    home.pinTimer = setTimeout(place, 600);
+  } else place();
+}
+$('.view-home').addEventListener('scroll', () => { if (innerWidth < 760 && home.at) pinTo(home.at); }, { passive: true });
+addEventListener('resize', () => home.at && pinTo(home.at));
+
 let homeToken = 0;
 async function showHomePhoto(album, p) {
   const token = ++homeToken;
@@ -271,6 +316,7 @@ async function showHomePhoto(album, p) {
     if (token !== homeToken) return;
   }
   els.homePhoto.src = p.src;
+  pinTo(album);
   els.homePhoto.alt = p.title || p.caption || `${album.title}`;
   const i = album.photos.indexOf(p);
   // The photo on screen and "enter the viewfinder" both lead to this frame.
