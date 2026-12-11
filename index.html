@@ -18,6 +18,7 @@
     <a class="all-albums" href="#/albums">all albums</a>
     <nav class="albums" aria-label="Albums"></nav>
     <nav class="meta" aria-label="Pages">
+      <a href="#/map" data-view="map">map</a>
       <a href="#/about" data-view="about">about</a>
       <a href="#/contact" data-view="contact">contact</a>
     </nav>
@@ -31,7 +32,7 @@
         <h1 class="home-head"><a class="home-jou" href="./" title="back to the beginning">조우</a><span>albums</span></h1>
         <ol class="home-index" aria-label="Albums"></ol>
         <a class="home-enter" href="#/">enter the viewfinder →</a>
-        <nav class="home-pages" aria-label="Pages"><a href="#/about">about</a><a href="#/contact">contact</a></nav>
+        <nav class="home-pages" aria-label="Pages"><a href="#/map">map</a><a href="#/about">about</a><a href="#/contact">contact</a></nav>
       </div>
       <figure class="home-figure">
         <a class="home-frame" href="#/">
@@ -84,6 +85,12 @@
     </section>
 
     <!-- Every album's contact sheet, one after another -->
+    <section class="view view-map" hidden>
+      <div class="map-head"><h1>map</h1><p class="map-note"></p></div>
+      <div class="map-world"><div class="map-pins"></div></div>
+      <ol class="map-list" aria-label="Places"></ol>
+    </section>
+
     <section class="view view-albums" hidden>
       <div class="albums-list"></div>
     </section>

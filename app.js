@@ -9,7 +9,7 @@ const els = {
   meta: $('.meta'),
   views: {
     home: $('.view-home'), photo: $('.view-photo'), sheet: $('.view-sheet'), about: $('.view-about'),
-    contact: $('.view-contact'), empty: $('.view-empty'), albums: $('.view-albums'),
+    contact: $('.view-contact'), empty: $('.view-empty'), albums: $('.view-albums'), map: $('.view-map'),
   },
   wrap: $('.frame-wrap'), frame: $('.frame'), img: $('.photo'), af: $('.af'),
   shutter: $('.shutter'), caption: $('.caption'),
@@ -45,6 +45,7 @@ async function load() {
   new ResizeObserver(() => moveMarker(true)).observe(els.albums);
   buildHome();
   buildAlbums();
+  buildMap();
   route();
 }
 
@@ -54,7 +55,7 @@ function route() {
   let view, album = null, n = 1;
   if (!state.albums.length) view = 'empty';
   else if (!first) view = 'home';
-  else if (['about', 'contact', 'albums'].includes(first)) view = first;
+  else if (['about', 'contact', 'albums', 'map'].includes(first)) view = first;
   else if (first === 'sheet') { view = 'sheet'; album = state.album || state.albums[0]; }
   else {
     album = state.albums.find((a) => a.slug === first) || state.albums[0];
@@ -467,6 +468,55 @@ function buildAlbums() {
   box.addEventListener('click', () => { next(); run(); });
   run();
 })();
+
+// ---------- map: every album where it was made ----------
+function buildMap() {
+  const pins = $('.map-pins'), list = $('.map-list'); pins.innerHTML = list.innerHTML = '';
+  const placed = state.albums.map((a) => [a, placeOf(a)]).filter(([, ll]) => ll);
+  const n = placed.reduce((s, [a]) => s + a.photos.length, 0);
+  $('.map-note').textContent = `${placed.length} places · ${n} frames`;
+  placed.forEach(([a, [lat, lon]], k) => {
+    const pin = document.createElement('a');
+    pin.className = 'map-pin'; pin.href = `#/${a.slug}`;
+    pin.style.left = `${(lon + 180) / 360 * 100}%`;
+    pin.style.top = `${(84 - lat) / 142 * 100}%`; // matches assets/world.svg
+    pin.style.setProperty('--d', `${(k * .7) % 5.4}s`); // the rings don't all pulse together
+    const p = a.photos[0];
+    pin.innerHTML = '<i class="ring"></i><i class="dot"></i>';
+    const card = document.createElement('span'); card.className = 'map-card';
+    const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.dataset.src = p.thumb;
+    const t = document.createElement('b'); t.textContent = a.title;
+    const c = document.createElement('small'); c.textContent = `${a.photos.length} ${a.photos.length === 1 ? 'frame' : 'frames'}`;
+    card.append(img, t, c); pin.append(card);
+    pin.setAttribute('aria-label', `${a.title}, ${a.photos.length} frames`);
+    // Thumbnails load the first time someone reaches for a pin.
+    const warm = () => { if (!img.src) img.src = img.dataset.src; };
+    pin.addEventListener('pointerenter', warm); pin.addEventListener('focus', warm);
+    // On touch, the first tap shows the card and the second opens the album.
+    pin.addEventListener('click', (e) => {
+      if (lastPointerType === 'mouse' || pin.classList.contains('open')) return;
+      e.preventDefault(); warm();
+      for (const o of pins.querySelectorAll('.open')) o.classList.remove('open');
+      pin.classList.add('open');
+    });
+    pins.append(pin);
+    // The same places as a list; pointing at one lights up its pin.
+    const li = document.createElement('li'), l = document.createElement('a');
+    l.href = `#/${a.slug}`;
+    l.innerHTML = `<span class="no">${String(k + 1).padStart(2, '0')}</span>`;
+    l.append(a.title);
+    const on = (v) => () => { pin.classList.toggle('lit', v); if (v) warm(); };
+    l.addEventListener('pointerenter', on(true)); l.addEventListener('pointerleave', on(false));
+    l.addEventListener('focus', on(true)); l.addEventListener('blur', on(false));
+    li.append(l); list.append(li);
+  });
+  // Cards near the right edge open to the left; near the top they open below.
+  for (const pin of pins.children) {
+    const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
+    pin.classList.toggle('west', x > 70);
+    pin.classList.toggle('south', y < 30);
+  }
+}
 
 // ---------- input ----------
 // A click while zoomed just zooms back out.
