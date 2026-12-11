@@ -1,15 +1,16 @@
 {
-  "generated": "2026-12-11T01:43:23.473Z",
+  "generated": "2026-12-11T02:07:36.141Z",
   "albums": [
     {
-      "slug": "peru-fall",
-      "title": "peru fall",
+      "slug": "peru",
+      "title": "peru",
       "note": null,
+      "place": null,
       "photos": [
         {
-          "src": "img/peru-fall/r0006154-full.jpg",
-          "thumb": "img/peru-fall/r0006154-thumb.jpg",
-          "zoom": "img/peru-fall/r0006154-zoom.jpg",
+          "src": "img/peru/r0006154-full.jpg",
+          "thumb": "img/peru/r0006154-thumb.jpg",
+          "zoom": "img/peru/r0006154-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -22,9 +23,9 @@
           "caption": "IncaRail to Aguas Calientes"
         },
         {
-          "src": "img/peru-fall/r0006202-full.jpg",
-          "thumb": "img/peru-fall/r0006202-thumb.jpg",
-          "zoom": "img/peru-fall/r0006202-zoom.jpg",
+          "src": "img/peru/r0006202-full.jpg",
+          "thumb": "img/peru/r0006202-thumb.jpg",
+          "zoom": "img/peru/r0006202-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -37,9 +38,9 @@
           "caption": null
         },
         {
-          "src": "img/peru-fall/r0006205-full.jpg",
-          "thumb": "img/peru-fall/r0006205-thumb.jpg",
-          "zoom": "img/peru-fall/r0006205-zoom.jpg",
+          "src": "img/peru/r0006205-full.jpg",
+          "thumb": "img/peru/r0006205-thumb.jpg",
+          "zoom": "img/peru/r0006205-zoom.jpg",
           "w": 2000,
           "h": 1333,
           "aperture": "F3.5",
@@ -52,9 +53,9 @@
           "caption": "Llama's of Machu Picchu"
         },
         {
-          "src": "img/peru-fall/r0006215-full.jpg",
-          "thumb": "img/peru-fall/r0006215-thumb.jpg",
-          "zoom": "img/peru-fall/r0006215-zoom.jpg",
+          "src": "img/peru/r0006215-full.jpg",
+          "thumb": "img/peru/r0006215-thumb.jpg",
+          "zoom": "img/peru/r0006215-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -67,9 +68,9 @@
           "caption": "Machu Picchu"
         },
         {
-          "src": "img/peru-fall/r0006228-full.jpg",
-          "thumb": "img/peru-fall/r0006228-thumb.jpg",
-          "zoom": "img/peru-fall/r0006228-zoom.jpg",
+          "src": "img/peru/r0006228-full.jpg",
+          "thumb": "img/peru/r0006228-thumb.jpg",
+          "zoom": "img/peru/r0006228-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -82,9 +83,9 @@
           "caption": "Mercado de Artesanias"
         },
         {
-          "src": "img/peru-fall/r0006230-full.jpg",
-          "thumb": "img/peru-fall/r0006230-thumb.jpg",
-          "zoom": "img/peru-fall/r0006230-zoom.jpg",
+          "src": "img/peru/r0006230-full.jpg",
+          "thumb": "img/peru/r0006230-thumb.jpg",
+          "zoom": "img/peru/r0006230-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -97,9 +98,9 @@
           "caption": "Peru rail in Aguas Calientes"
         },
         {
-          "src": "img/peru-fall/r0006238-full.jpg",
-          "thumb": "img/peru-fall/r0006238-thumb.jpg",
-          "zoom": "img/peru-fall/r0006238-zoom.jpg",
+          "src": "img/peru/r0006238-full.jpg",
+          "thumb": "img/peru/r0006238-thumb.jpg",
+          "zoom": "img/peru/r0006238-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -112,9 +113,9 @@
           "caption": "Streets of Ollantaytambo"
         },
         {
-          "src": "img/peru-fall/r0006244-full.jpg",
-          "thumb": "img/peru-fall/r0006244-thumb.jpg",
-          "zoom": "img/peru-fall/r0006244-zoom.jpg",
+          "src": "img/peru/r0006244-full.jpg",
+          "thumb": "img/peru/r0006244-thumb.jpg",
+          "zoom": "img/peru/r0006244-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -129,14 +130,15 @@
       ]
     },
     {
-      "slug": "hong-kong-winter",
-      "title": "hong kong winter",
+      "slug": "hong-kong",
+      "title": "hong kong",
       "note": null,
+      "place": null,
       "photos": [
         {
-          "src": "img/hong-kong-winter/r0004568-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004568-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004568-zoom.jpg",
+          "src": "img/hong-kong/r0004568-full.jpg",
+          "thumb": "img/hong-kong/r0004568-thumb.jpg",
+          "zoom": "img/hong-kong/r0004568-zoom.jpg",
           "w": 1334,
           "h": 2000,
           "aperture": "F2.8",
@@ -149,9 +151,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004580-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004580-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004580-zoom.jpg",
+          "src": "img/hong-kong/r0004580-full.jpg",
+          "thumb": "img/hong-kong/r0004580-thumb.jpg",
+          "zoom": "img/hong-kong/r0004580-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F8",
@@ -164,9 +166,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004582-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004582-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004582-zoom.jpg",
+          "src": "img/hong-kong/r0004582-full.jpg",
+          "thumb": "img/hong-kong/r0004582-thumb.jpg",
+          "zoom": "img/hong-kong/r0004582-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -179,9 +181,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004583-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004583-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004583-zoom.jpg",
+          "src": "img/hong-kong/r0004583-full.jpg",
+          "thumb": "img/hong-kong/r0004583-thumb.jpg",
+          "zoom": "img/hong-kong/r0004583-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -194,9 +196,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004619-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004619-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004619-zoom.jpg",
+          "src": "img/hong-kong/r0004619-full.jpg",
+          "thumb": "img/hong-kong/r0004619-thumb.jpg",
+          "zoom": "img/hong-kong/r0004619-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -209,9 +211,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004625-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004625-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004625-zoom.jpg",
+          "src": "img/hong-kong/r0004625-full.jpg",
+          "thumb": "img/hong-kong/r0004625-thumb.jpg",
+          "zoom": "img/hong-kong/r0004625-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F5",
@@ -224,9 +226,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004631-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004631-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004631-zoom.jpg",
+          "src": "img/hong-kong/r0004631-full.jpg",
+          "thumb": "img/hong-kong/r0004631-thumb.jpg",
+          "zoom": "img/hong-kong/r0004631-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F3.5",
@@ -239,9 +241,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004657-2-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004657-2-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004657-2-zoom.jpg",
+          "src": "img/hong-kong/r0004657-2-full.jpg",
+          "thumb": "img/hong-kong/r0004657-2-thumb.jpg",
+          "zoom": "img/hong-kong/r0004657-2-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -254,9 +256,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004661-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004661-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004661-zoom.jpg",
+          "src": "img/hong-kong/r0004661-full.jpg",
+          "thumb": "img/hong-kong/r0004661-thumb.jpg",
+          "zoom": "img/hong-kong/r0004661-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -269,9 +271,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004664-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004664-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004664-zoom.jpg",
+          "src": "img/hong-kong/r0004664-full.jpg",
+          "thumb": "img/hong-kong/r0004664-thumb.jpg",
+          "zoom": "img/hong-kong/r0004664-zoom.jpg",
           "w": 1334,
           "h": 2000,
           "aperture": "F2.8",
@@ -284,9 +286,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004667-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004667-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004667-zoom.jpg",
+          "src": "img/hong-kong/r0004667-full.jpg",
+          "thumb": "img/hong-kong/r0004667-thumb.jpg",
+          "zoom": "img/hong-kong/r0004667-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -299,9 +301,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004674-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004674-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004674-zoom.jpg",
+          "src": "img/hong-kong/r0004674-full.jpg",
+          "thumb": "img/hong-kong/r0004674-thumb.jpg",
+          "zoom": "img/hong-kong/r0004674-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -314,9 +316,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004717-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004717-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004717-zoom.jpg",
+          "src": "img/hong-kong/r0004717-full.jpg",
+          "thumb": "img/hong-kong/r0004717-thumb.jpg",
+          "zoom": "img/hong-kong/r0004717-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -329,9 +331,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004728-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004728-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004728-zoom.jpg",
+          "src": "img/hong-kong/r0004728-full.jpg",
+          "thumb": "img/hong-kong/r0004728-thumb.jpg",
+          "zoom": "img/hong-kong/r0004728-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F6.3",
@@ -344,9 +346,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004734-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004734-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004734-zoom.jpg",
+          "src": "img/hong-kong/r0004734-full.jpg",
+          "thumb": "img/hong-kong/r0004734-thumb.jpg",
+          "zoom": "img/hong-kong/r0004734-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F6.3",
@@ -359,9 +361,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004735-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004735-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004735-zoom.jpg",
+          "src": "img/hong-kong/r0004735-full.jpg",
+          "thumb": "img/hong-kong/r0004735-thumb.jpg",
+          "zoom": "img/hong-kong/r0004735-zoom.jpg",
           "w": 2000,
           "h": 1333,
           "aperture": "F6.3",
@@ -374,9 +376,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004740-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004740-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004740-zoom.jpg",
+          "src": "img/hong-kong/r0004740-full.jpg",
+          "thumb": "img/hong-kong/r0004740-thumb.jpg",
+          "zoom": "img/hong-kong/r0004740-zoom.jpg",
           "w": 1334,
           "h": 2000,
           "aperture": "F2.8",
@@ -389,9 +391,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004746-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004746-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004746-zoom.jpg",
+          "src": "img/hong-kong/r0004746-full.jpg",
+          "thumb": "img/hong-kong/r0004746-thumb.jpg",
+          "zoom": "img/hong-kong/r0004746-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -404,9 +406,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004750-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004750-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004750-zoom.jpg",
+          "src": "img/hong-kong/r0004750-full.jpg",
+          "thumb": "img/hong-kong/r0004750-thumb.jpg",
+          "zoom": "img/hong-kong/r0004750-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F7.1",
@@ -419,9 +421,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004755-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004755-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004755-zoom.jpg",
+          "src": "img/hong-kong/r0004755-full.jpg",
+          "thumb": "img/hong-kong/r0004755-thumb.jpg",
+          "zoom": "img/hong-kong/r0004755-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F7.1",
@@ -434,9 +436,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004773-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004773-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004773-zoom.jpg",
+          "src": "img/hong-kong/r0004773-full.jpg",
+          "thumb": "img/hong-kong/r0004773-thumb.jpg",
+          "zoom": "img/hong-kong/r0004773-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F10",
@@ -449,9 +451,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004793-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004793-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004793-zoom.jpg",
+          "src": "img/hong-kong/r0004793-full.jpg",
+          "thumb": "img/hong-kong/r0004793-thumb.jpg",
+          "zoom": "img/hong-kong/r0004793-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F6.3",
@@ -464,9 +466,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004832-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004832-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004832-zoom.jpg",
+          "src": "img/hong-kong/r0004832-full.jpg",
+          "thumb": "img/hong-kong/r0004832-thumb.jpg",
+          "zoom": "img/hong-kong/r0004832-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -479,9 +481,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004844-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004844-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004844-zoom.jpg",
+          "src": "img/hong-kong/r0004844-full.jpg",
+          "thumb": "img/hong-kong/r0004844-thumb.jpg",
+          "zoom": "img/hong-kong/r0004844-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -494,9 +496,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004849-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004849-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004849-zoom.jpg",
+          "src": "img/hong-kong/r0004849-full.jpg",
+          "thumb": "img/hong-kong/r0004849-thumb.jpg",
+          "zoom": "img/hong-kong/r0004849-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -509,9 +511,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004858-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004858-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004858-zoom.jpg",
+          "src": "img/hong-kong/r0004858-full.jpg",
+          "thumb": "img/hong-kong/r0004858-thumb.jpg",
+          "zoom": "img/hong-kong/r0004858-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -524,9 +526,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004863-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004863-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004863-zoom.jpg",
+          "src": "img/hong-kong/r0004863-full.jpg",
+          "thumb": "img/hong-kong/r0004863-thumb.jpg",
+          "zoom": "img/hong-kong/r0004863-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -539,9 +541,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004869-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004869-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004869-zoom.jpg",
+          "src": "img/hong-kong/r0004869-full.jpg",
+          "thumb": "img/hong-kong/r0004869-thumb.jpg",
+          "zoom": "img/hong-kong/r0004869-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -554,9 +556,9 @@
           "caption": null
         },
         {
-          "src": "img/hong-kong-winter/r0004873-full.jpg",
-          "thumb": "img/hong-kong-winter/r0004873-thumb.jpg",
-          "zoom": "img/hong-kong-winter/r0004873-zoom.jpg",
+          "src": "img/hong-kong/r0004873-full.jpg",
+          "thumb": "img/hong-kong/r0004873-thumb.jpg",
+          "zoom": "img/hong-kong/r0004873-zoom.jpg",
           "w": 1333,
           "h": 2000,
           "aperture": "F2.8",
@@ -574,6 +576,7 @@
       "slug": "tokyo",
       "title": "tokyo",
       "note": null,
+      "place": null,
       "photos": [
         {
           "src": "img/tokyo/r0005218-full.jpg",
@@ -791,6 +794,7 @@
       "slug": "seoul",
       "title": "seoul",
       "note": null,
+      "place": null,
       "photos": [
         {
           "src": "img/seoul/r0004901-full.jpg",
@@ -813,6 +817,7 @@
       "slug": "los-angeles",
       "title": "los angeles",
       "note": null,
+      "place": null,
       "photos": [
         {
           "src": "img/los-angeles/r0004360-full.jpg",
@@ -895,6 +900,7 @@
       "slug": "new-york",
       "title": "new york",
       "note": null,
+      "place": null,
       "photos": [
         {
           "src": "img/new-york/r0005337-full.jpg",
@@ -917,6 +923,7 @@
       "slug": "sequoia-kings-canyon",
       "title": "sequoia & kings canyon",
       "note": null,
+      "place": null,
       "photos": [
         {
           "src": "img/sequoia-kings-canyon/r0005639-full.jpg",
